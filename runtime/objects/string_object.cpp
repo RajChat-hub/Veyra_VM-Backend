@@ -6,6 +6,7 @@
 #include "veyra_runtime/value.h"
 #include "veyra_runtime/heap.h"
 #include "veyra_runtime/alloc.h"
+#include "veyra_runtime/runtime.h"
 
 #include <stddef.h>
 #include <stdint.h>
