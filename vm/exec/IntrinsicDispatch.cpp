@@ -277,8 +277,7 @@ static IntrinsicDispatchStatus mapRuntimeIntrinsicStatus(
 
 static veyra_runtime_context* getRuntimeContextHandle(
     VMContext& context) noexcept {
-    runtime::RuntimeContext* runtime_context = context.getRuntimeContext();
-    return reinterpret_cast<veyra_runtime_context*>(runtime_context);
+    return context.getRuntimeContext();
 }
 
 } /* namespace */

@@ -10,11 +10,9 @@
 #include <memory>
 #include <string>
 
-namespace veyra {
-namespace runtime {
-class RuntimeContext;
-}
+struct veyra_runtime_context;
 
+namespace veyra {
 namespace vm {
 
 class VM;
@@ -24,6 +22,13 @@ class ModuleLoader;
 class NativeBridge;
 class Dispatcher;
 class VMError;
+
+struct RuntimeContextDeleter {
+    void operator()(veyra_runtime_context* context) const noexcept;
+};
+
+using RuntimeContextPtr =
+    std::unique_ptr<veyra_runtime_context, RuntimeContextDeleter>;
 
 enum class VMContextStatus : std::uint8_t {
     Ok = 0,
@@ -78,11 +83,11 @@ public:
     VM* getOwnerVM() noexcept;
     const VM* getOwnerVM() const noexcept;
 
-    runtime::RuntimeContext* getRuntimeContext() noexcept;
-    const runtime::RuntimeContext* getRuntimeContext() const noexcept;
+    veyra_runtime_context* getRuntimeContext() noexcept;
+    const veyra_runtime_context* getRuntimeContext() const noexcept;
 
-    void setRuntimeContext(std::unique_ptr<runtime::RuntimeContext> runtime_context) noexcept;
-    std::unique_ptr<runtime::RuntimeContext> releaseRuntimeContext() noexcept;
+    void setRuntimeContext(RuntimeContextPtr runtime_context) noexcept;
+    RuntimeContextPtr releaseRuntimeContext() noexcept;
     bool hasRuntimeContext() const noexcept;
 
     VMStack* getStack() noexcept;
@@ -140,7 +145,7 @@ private:
 
     VM* owner_vm_;
 
-    std::unique_ptr<runtime::RuntimeContext> runtime_context_;
+    RuntimeContextPtr runtime_context_;
     std::unique_ptr<VMStack> stack_;
     std::unique_ptr<VMThread> thread_;
     std::unique_ptr<ModuleLoader> module_loader_;

@@ -1,7 +1,23 @@
 #include "veyravm/VMContext.h"
 
+#include "veyravm/Dispatcher.h"
+#include "veyravm/ModuleLoader.h"
+#include "veyravm/NativeBridge.h"
+#include "veyravm/VMStack.h"
+#include "veyravm/VMThread.h"
+
+#include "veyra_runtime/runtime.h"
+
+#include <utility>
+
 namespace veyra {
 namespace vm {
+
+void RuntimeContextDeleter::operator()(veyra_runtime_context* context) const noexcept {
+    if (context != nullptr) {
+        veyra_runtime_shutdown(context);
+    }
+}
 
 VMContext::VMContext() noexcept
     : config_(),
@@ -91,19 +107,19 @@ const VM* VMContext::getOwnerVM() const noexcept {
     return owner_vm_;
 }
 
-runtime::RuntimeContext* VMContext::getRuntimeContext() noexcept {
+veyra_runtime_context* VMContext::getRuntimeContext() noexcept {
     return runtime_context_.get();
 }
 
-const runtime::RuntimeContext* VMContext::getRuntimeContext() const noexcept {
+const veyra_runtime_context* VMContext::getRuntimeContext() const noexcept {
     return runtime_context_.get();
 }
 
-void VMContext::setRuntimeContext(std::unique_ptr<runtime::RuntimeContext> runtime_context) noexcept {
+void VMContext::setRuntimeContext(RuntimeContextPtr runtime_context) noexcept {
     runtime_context_ = std::move(runtime_context);
 }
 
-std::unique_ptr<runtime::RuntimeContext> VMContext::releaseRuntimeContext() noexcept {
+RuntimeContextPtr VMContext::releaseRuntimeContext() noexcept {
     return std::move(runtime_context_);
 }
 
