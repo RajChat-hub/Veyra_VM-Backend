@@ -7,18 +7,30 @@
 #include <cstdlib>
 #include <cstring>
 
+#if defined(_WIN32)
+#include <malloc.h>
+#endif
+
 /* ========================================================================= */
 /* Platform aligned allocation                                               */
 /* ========================================================================= */
 
+static size_t veyra_platform_normalize_alignment(size_t alignment) {
+    if (!veyra_is_power_of_two(alignment) || alignment < alignof(void*)) {
+        return alignof(void*);
+    }
+    return alignment;
+}
+
 static void* veyra_platform_alloc(size_t size, size_t alignment) {
+#if defined(_WIN32)
+    alignment = veyra_platform_normalize_alignment(alignment);
+    return _aligned_malloc(size, alignment);
+#else
     if (alignment <= alignof(void*)) {
         return std::malloc(size);
     }
 
-#if defined(_MSC_VER)
-    return _aligned_malloc(size, alignment);
-#else
     void* ptr = nullptr;
     if (posix_memalign(&ptr, alignment, size) != 0) {
         return nullptr;
@@ -28,7 +40,7 @@ static void* veyra_platform_alloc(size_t size, size_t alignment) {
 }
 
 static void veyra_platform_free(void* ptr) {
-#if defined(_MSC_VER)
+#if defined(_WIN32)
     _aligned_free(ptr);
 #else
     std::free(ptr);
