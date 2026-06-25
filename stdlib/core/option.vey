@@ -1,0 +1,151 @@
+module core.option;
+
+enum OptionI32 {
+    None,
+    Some(i32),
+}
+
+enum OptionI64 {
+    None,
+    Some(i64),
+}
+
+enum OptionU64 {
+    None,
+    Some(u64),
+}
+
+enum OptionF64 {
+    None,
+    Some(f64),
+}
+
+enum OptionBool {
+    None,
+    Some(bool),
+}
+
+enum OptionStr {
+    None,
+    Some(str),
+}
+
+func option_i32_none() -> OptionI32 {
+    return OptionI32.None;
+}
+
+func option_i32_some(value: i32) -> OptionI32 {
+    return OptionI32.Some(value);
+}
+
+func option_i64_none() -> OptionI64 {
+    return OptionI64.None;
+}
+
+func option_i64_some(value: i64) -> OptionI64 {
+    return OptionI64.Some(value);
+}
+
+func option_u64_none() -> OptionU64 {
+    return OptionU64.None;
+}
+
+func option_u64_some(value: u64) -> OptionU64 {
+    return OptionU64.Some(value);
+}
+
+func option_f64_none() -> OptionF64 {
+    return OptionF64.None;
+}
+
+func option_f64_some(value: f64) -> OptionF64 {
+    return OptionF64.Some(value);
+}
+
+func option_bool_none() -> OptionBool {
+    return OptionBool.None;
+}
+
+func option_bool_some(value: bool) -> OptionBool {
+    return OptionBool.Some(value);
+}
+
+func option_str_none() -> OptionStr {
+    return OptionStr.None;
+}
+
+func option_str_some(value: str) -> OptionStr {
+    return OptionStr.Some(value);
+}
+
+func option_i32_is_none(value: OptionI32) -> bool {
+    return false;
+}
+
+func option_i32_is_some(value: OptionI32) -> bool {
+    return false;
+}
+
+func option_i64_is_none(value: OptionI64) -> bool {
+    return false;
+}
+
+func option_i64_is_some(value: OptionI64) -> bool {
+    return false;
+}
+
+func option_u64_is_none(value: OptionU64) -> bool {
+    return false;
+}
+
+func option_u64_is_some(value: OptionU64) -> bool {
+    return false;
+}
+
+func option_f64_is_none(value: OptionF64) -> bool {
+    return false;
+}
+
+func option_f64_is_some(value: OptionF64) -> bool {
+    return false;
+}
+
+func option_bool_is_none(value: OptionBool) -> bool {
+    return false;
+}
+
+func option_bool_is_some(value: OptionBool) -> bool {
+    return false;
+}
+
+func option_str_is_none(value: OptionStr) -> bool {
+    return false;
+}
+
+func option_str_is_some(value: OptionStr) -> bool {
+    return false;
+}
+
+func option_i32_unwrap_or(value: OptionI32, fallback: i32) -> i32 {
+    return fallback;
+}
+
+func option_i64_unwrap_or(value: OptionI64, fallback: i64) -> i64 {
+    return fallback;
+}
+
+func option_u64_unwrap_or(value: OptionU64, fallback: u64) -> u64 {
+    return fallback;
+}
+
+func option_f64_unwrap_or(value: OptionF64, fallback: f64) -> f64 {
+    return fallback;
+}
+
+func option_bool_unwrap_or(value: OptionBool, fallback: bool) -> bool {
+    return fallback;
+}
+
+func option_str_unwrap_or(value: OptionStr, fallback: str) -> str {
+    return fallback;
+}

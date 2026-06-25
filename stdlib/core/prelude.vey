@@ -1,0 +1,178 @@
+module core.prelude;
+
+import core.option;
+import core.result;
+import core.string;
+import core.array;
+import core.math;
+
+const VERSION_MAJOR: i32 = 0;
+const VERSION_MINOR: i32 = 1;
+const VERSION_PATCH: i32 = 0;
+
+const TRUE_VALUE: bool = true;
+const FALSE_VALUE: bool = false;
+
+type Byte = u8;
+type Int = i64;
+type UInt = u64;
+type Float = f64;
+type Size = u64;
+
+enum Ordering {
+    Less,
+    Equal,
+    Greater,
+}
+
+func identity_i32(value: i32) -> i32 {
+    return value;
+}
+
+func identity_i64(value: i64) -> i64 {
+    return value;
+}
+
+func identity_u64(value: u64) -> u64 {
+    return value;
+}
+
+func identity_f64(value: f64) -> f64 {
+    return value;
+}
+
+func identity_bool(value: bool) -> bool {
+    return value;
+}
+
+func max_i32(a: i32, b: i32) -> i32 {
+    if a > b {
+        return a;
+    } else {
+        return b;
+    }
+}
+
+func min_i32(a: i32, b: i32) -> i32 {
+    if a < b {
+        return a;
+    } else {
+        return b;
+    }
+}
+
+func max_i64(a: i64, b: i64) -> i64 {
+    if a > b {
+        return a;
+    } else {
+        return b;
+    }
+}
+
+func min_i64(a: i64, b: i64) -> i64 {
+    if a < b {
+        return a;
+    } else {
+        return b;
+    }
+}
+
+func max_u64(a: u64, b: u64) -> u64 {
+    if a > b {
+        return a;
+    } else {
+        return b;
+    }
+}
+
+func min_u64(a: u64, b: u64) -> u64 {
+    if a < b {
+        return a;
+    } else {
+        return b;
+    }
+}
+
+func clamp_i32(value: i32, low: i32, high: i32) -> i32 {
+    if value < low {
+        return low;
+    } else {
+        if value > high {
+            return high;
+        } else {
+            return value;
+        }
+    }
+}
+
+func clamp_i64(value: i64, low: i64, high: i64) -> i64 {
+    if value < low {
+        return low;
+    } else {
+        if value > high {
+            return high;
+        } else {
+            return value;
+        }
+    }
+}
+
+func clamp_u64(value: u64, low: u64, high: u64) -> u64 {
+    if value < low {
+        return low;
+    } else {
+        if value > high {
+            return high;
+        } else {
+            return value;
+        }
+    }
+}
+
+func compare_i32(a: i32, b: i32) -> Ordering {
+    if a < b {
+        return Ordering.Less;
+    } else {
+        if a > b {
+            return Ordering.Greater;
+        } else {
+            return Ordering.Equal;
+        }
+    }
+}
+
+func compare_i64(a: i64, b: i64) -> Ordering {
+    if a < b {
+        return Ordering.Less;
+    } else {
+        if a > b {
+            return Ordering.Greater;
+        } else {
+            return Ordering.Equal;
+        }
+    }
+}
+
+func compare_u64(a: u64, b: u64) -> Ordering {
+    if a < b {
+        return Ordering.Less;
+    } else {
+        if a > b {
+            return Ordering.Greater;
+        } else {
+            return Ordering.Equal;
+        }
+    }
+}
+
+func bool_to_i32(value: bool) -> i32 {
+    if value {
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+func bool_not(value: bool) -> bool {
+    return !value;
+}

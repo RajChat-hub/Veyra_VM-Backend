@@ -1,0 +1,126 @@
+module core.array;
+
+struct I32Array {
+    data: *i32;
+    size: u64;
+}
+
+struct I64Array {
+    data: *i64;
+    size: u64;
+}
+
+struct U64Array {
+    data: *u64;
+    size: u64;
+}
+
+struct F64Array {
+    data: *f64;
+    size: u64;
+}
+
+struct BoolArray {
+    data: *bool;
+    size: u64;
+}
+
+func i32_array_make(data: *i32, size: u64) -> I32Array {
+    return I32Array { data: data, size: size };
+}
+
+func i64_array_make(data: *i64, size: u64) -> I64Array {
+    return I64Array { data: data, size: size };
+}
+
+func u64_array_make(data: *u64, size: u64) -> U64Array {
+    return U64Array { data: data, size: size };
+}
+
+func f64_array_make(data: *f64, size: u64) -> F64Array {
+    return F64Array { data: data, size: size };
+}
+
+func bool_array_make(data: *bool, size: u64) -> BoolArray {
+    return BoolArray { data: data, size: size };
+}
+
+func i32_array_is_empty(value: I32Array) -> bool {
+    if value.size == 0 {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+func i64_array_is_empty(value: I64Array) -> bool {
+    if value.size == 0 {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+func u64_array_is_empty(value: U64Array) -> bool {
+    if value.size == 0 {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+func f64_array_is_empty(value: F64Array) -> bool {
+    if value.size == 0 {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+func bool_array_is_empty(value: BoolArray) -> bool {
+    if value.size == 0 {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+func i32_array_len(value: I32Array) -> u64 {
+    return value.size;
+}
+
+func i64_array_len(value: I64Array) -> u64 {
+    return value.size;
+}
+
+func u64_array_len(value: U64Array) -> u64 {
+    return value.size;
+}
+
+func f64_array_len(value: F64Array) -> u64 {
+    return value.size;
+}
+
+func bool_array_len(value: BoolArray) -> u64 {
+    return value.size;
+}
+
+func i32_array_first_ptr(value: I32Array) -> *i32 {
+    return value.data;
+}
+
+func i64_array_first_ptr(value: I64Array) -> *i64 {
+    return value.data;
+}
+
+func u64_array_first_ptr(value: U64Array) -> *u64 {
+    return value.data;
+}
+
+func f64_array_first_ptr(value: F64Array) -> *f64 {
+    return value.data;
+}
+
+func bool_array_first_ptr(value: BoolArray) -> *bool {
+    return value.data;
+}

@@ -1,0 +1,337 @@
+Veyra(TM)
+Dual License Agreement
+Community License + Enterprise Commercial License
+
+Copyright (C) 2025-2026
+Rajdeep Chatterjee / SalesAutoMate(TM)
+
+Author:
+Rajdeep Chatterjee
+
+Contact:
+Email: rc9775295@gmail.com
+Email: chatterjeerajdeep124@gmail.com
+Mobile: +91 6290438491
+
+========================================================================
+1. PREAMBLE
+========================================================================
+
+This project, software, source code, runtime, tools, standard library,
+documentation, design artifacts, and related materials are collectively
+referred to as the "Software".
+
+The Software is developed, authored, and owned by:
+
+Rajdeep Chatterjee / SalesAutoMate(TM)
+
+This Software is made available under a dual-license model:
+
+  (A) Community License
+  (B) Enterprise Commercial License
+
+You may use the Software only under one of these two licensing tracks.
+
+If you do not qualify for or do not agree to the Community License terms,
+then you must obtain a separate Enterprise Commercial License from the
+copyright holder.
+
+========================================================================
+2. DEFINITIONS
+========================================================================
+
+"Author" means Rajdeep Chatterjee.
+
+"Vendor" means SalesAutoMate(TM).
+
+"Copyright Holder" means Rajdeep Chatterjee / SalesAutoMate(TM).
+
+"Community Use" means personal, educational, research, evaluation, hobby,
+non-production, and small-scale open development use as allowed under this
+license.
+
+"Commercial Use" means any use intended for business advantage, paid
+services, internal enterprise deployment, resale, SaaS, hosted systems,
+customer delivery, proprietary integration, commercial redistribution, or
+revenue-generating activity.
+
+"Enterprise Use" means use by a company, organization, institution,
+government body, contractor, agency, or any business-controlled environment,
+including internal business tooling.
+
+"Derivative Works" means any modified, adapted, translated, extended,
+refactored, ported, repackaged, or otherwise changed form of the Software.
+
+"Source Form" means the preferred form for making modifications, including
+source code, headers, scripts, configuration files, and build files.
+
+"Binary Form" means compiled, packaged, bundled, embedded, or otherwise
+machine-usable form.
+
+========================================================================
+3. LICENSE TRACK A - COMMUNITY LICENSE
+========================================================================
+
+Subject to the terms and conditions of this Agreement, the Copyright Holder
+grants you a limited, revocable, non-exclusive, non-transferable license to:
+
+  1. use the Software for personal use;
+  2. study and inspect the source code;
+  3. modify the Software for private or internal non-commercial purposes;
+  4. build and run the Software for learning, testing, evaluation, and
+     research;
+  5. share unmodified or modified copies only if all of the following are
+     satisfied:
+     - this full license text is preserved;
+     - all copyright notices are preserved;
+     - all trademark notices are preserved;
+     - changes are clearly marked;
+     - no recipient is misled into believing the work is official if it is
+       not.
+
+Community License permissions do NOT automatically include commercial or
+enterprise rights.
+
+========================================================================
+4. COMMUNITY LICENSE RESTRICTIONS
+========================================================================
+
+Under the Community License, you may NOT, unless you have separate written
+permission from the Copyright Holder:
+
+  1. use the Software for paid commercial work;
+  2. use the Software in a business, company, startup, agency, or client
+     environment;
+  3. embed the Software into a proprietary or closed commercial product;
+  4. offer the Software as part of a hosted or managed service;
+  5. resell, sublicense, lease, or commercially distribute the Software;
+  6. remove or alter author, ownership, trademark, or license notices;
+  7. claim the Software as your own original work;
+  8. use the SalesAutoMate(TM) or Veyra(TM) names, logos, branding, or
+     identity in a misleading way;
+  9. use the Software in production commercial systems without an Enterprise
+     Commercial License.
+
+If your use falls into any of the above categories, you must obtain an
+Enterprise Commercial License.
+
+========================================================================
+5. LICENSE TRACK B - ENTERPRISE COMMERCIAL LICENSE
+========================================================================
+
+Any Commercial Use or Enterprise Use requires a separate written commercial
+license agreement from:
+
+Rajdeep Chatterjee / SalesAutoMate(TM)
+
+The Enterprise Commercial License may include negotiated rights such as:
+
+  1. commercial deployment;
+  2. internal enterprise use;
+  3. proprietary integration;
+  4. source modification rights for commercial systems;
+  5. redistribution rights;
+  6. support, maintenance, or upgrade arrangements;
+  7. branding and attribution terms;
+  8. white-label or OEM arrangements, where expressly granted;
+  9. custom engineering or private licensing terms.
+
+No Enterprise Commercial rights are granted by this file alone.
+They exist only if separately granted in writing by the Copyright Holder.
+
+========================================================================
+6. OWNERSHIP
+========================================================================
+
+The Software is licensed, not sold.
+
+All rights, title, and interest in and to the Software, including all source
+code, architecture, naming, documentation, compiler subsystems, runtime
+design, standard library materials, branding, and associated intellectual
+property, remain exclusively owned by:
+
+Rajdeep Chatterjee / SalesAutoMate(TM)
+
+Except for the limited rights expressly granted in this Agreement, no other
+rights are granted, whether by implication, estoppel, or otherwise.
+
+========================================================================
+7. DERIVATIVE WORKS
+========================================================================
+
+You may create Derivative Works under the Community License only for
+Community Use and only if:
+
+  1. the derivative clearly identifies that it is modified;
+  2. original copyright and license notices remain intact;
+  3. your modifications do not falsely imply endorsement by the Author or
+     Vendor;
+  4. you do not convert the work into a commercial offering without a
+     separate commercial agreement.
+
+Derivative Works used commercially require an Enterprise Commercial License.
+
+========================================================================
+8. REDISTRIBUTION
+========================================================================
+
+Redistribution in source or binary form is permitted under the Community
+License only if all of the following conditions are met:
+
+  1. this license text is included in full;
+  2. all copyright notices are retained;
+  3. all trademark and attribution notices are retained;
+  4. modifications are documented or clearly indicated;
+  5. redistribution does not grant recipients any broader rights than those
+     granted under this Agreement;
+  6. redistribution is not performed as part of commercial or enterprise use
+     unless separately licensed.
+
+========================================================================
+9. TRADEMARKS AND BRANDING
+========================================================================
+
+The names "Veyra", "SalesAutoMate", "Veyra(TM)", and "SalesAutoMate(TM)",
+along with associated branding, marks, naming systems, logos, and vendor
+identity, are reserved by the Copyright Holder unless explicitly licensed.
+
+This license does not grant trademark rights.
+
+You may not use the project name, vendor name, branding, or related identity
+to imply:
+
+  1. official partnership;
+  2. official certification;
+  3. commercial endorsement;
+  4. origin ownership other than the true owner;
+  5. official vendor approval of a modified fork,
+
+unless you have prior written permission.
+
+========================================================================
+10. PATENTS AND IP POSITION
+========================================================================
+
+No express patent license is granted by this Agreement unless separately
+stated in writing.
+
+If you initiate legal claims alleging that the Software or any portion of it
+infringes your patent or similar rights, any rights granted to you under this
+Agreement may be terminated immediately at the discretion of the Copyright
+Holder.
+
+========================================================================
+11. NO WARRANTY
+========================================================================
+
+THE SOFTWARE IS PROVIDED "AS IS", "WITH ALL FAULTS", AND WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, TO THE MAXIMUM EXTENT PERMITTED BY LAW.
+
+WITHOUT LIMITATION, THE COPYRIGHT HOLDER DISCLAIMS ALL WARRANTIES OF:
+
+  1. MERCHANTABILITY;
+  2. FITNESS FOR A PARTICULAR PURPOSE;
+  3. NON-INFRINGEMENT;
+  4. TITLE;
+  5. ACCURACY;
+  6. RELIABILITY;
+  7. SECURITY;
+  8. ERROR-FREE OPERATION;
+  9. CONTINUOUS AVAILABILITY.
+
+YOU USE THE SOFTWARE ENTIRELY AT YOUR OWN RISK.
+
+========================================================================
+12. LIMITATION OF LIABILITY
+========================================================================
+
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO EVENT SHALL THE COPYRIGHT
+HOLDER, AUTHOR, VENDOR, OR CONTRIBUTORS BE LIABLE FOR ANY DAMAGES, INCLUDING
+BUT NOT LIMITED TO:
+
+  1. DIRECT DAMAGES;
+  2. INDIRECT DAMAGES;
+  3. INCIDENTAL DAMAGES;
+  4. SPECIAL DAMAGES;
+  5. EXEMPLARY DAMAGES;
+  6. CONSEQUENTIAL DAMAGES;
+  7. LOSS OF DATA;
+  8. LOSS OF PROFITS;
+  9. BUSINESS INTERRUPTION;
+ 10. SYSTEM FAILURE;
+ 11. PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES,
+
+ARISING OUT OF OR RELATED TO THE SOFTWARE OR THIS LICENSE, EVEN IF ADVISED OF
+THE POSSIBILITY OF SUCH DAMAGES.
+
+========================================================================
+13. TERMINATION
+========================================================================
+
+This license terminates automatically if you violate any term of this
+Agreement.
+
+Upon termination, you must immediately stop using the Software and destroy or
+remove all copies in your possession or control unless separate written rights
+allow otherwise.
+
+The Copyright Holder reserves the right to enforce this Agreement and protect
+the Software, branding, and associated intellectual property.
+
+========================================================================
+14. COMPLIANCE WITH LAW
+========================================================================
+
+You are responsible for ensuring that your use of the Software complies with
+all applicable local, national, and international laws and regulations.
+
+This Software may not be used in any unlawful manner.
+
+========================================================================
+15. REQUESTING COMMERCIAL LICENSING
+========================================================================
+
+For Enterprise Commercial licensing, commercial deployment, proprietary
+integration, redistribution rights, OEM terms, or custom business use,
+contact:
+
+Rajdeep Chatterjee / SalesAutoMate(TM)
+
+Email: rc9775295@gmail.com
+Email: chatterjeerajdeep124@gmail.com
+Mobile: +91 6290438491
+
+========================================================================
+16. ENTIRE AGREEMENT
+========================================================================
+
+This LICENSE file constitutes the primary public license statement for the
+Software unless replaced or supplemented by a separate written agreement
+signed by the Copyright Holder.
+
+Where a separate Enterprise Commercial License is executed, that commercial
+agreement governs commercial rights instead of this public Community License
+for the covered use.
+
+========================================================================
+17. SUMMARY
+========================================================================
+
+Community License:
+- allowed for personal, learning, research, hobby, and limited non-commercial use
+- source viewing and modification allowed
+- notices must be preserved
+
+Enterprise Commercial License:
+- required for commercial, enterprise, internal business, client, SaaS,
+  paid, proprietary, or revenue-generating use
+- available directly from Rajdeep Chatterjee / SalesAutoMate(TM)
+
+========================================================================
+18. COPYRIGHT NOTICE
+========================================================================
+
+Copyright (C) 2025-2026
+Rajdeep Chatterjee / SalesAutoMate(TM)
+
+All rights reserved except as expressly granted under this Agreement.

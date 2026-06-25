@@ -1,0 +1,325 @@
+module internal.builtin_types;
+
+type TypeId = u32;
+
+const TYPE_INVALID: TypeId = 0;
+const TYPE_VOID: TypeId = 1;
+const TYPE_BOOL: TypeId = 2;
+const TYPE_I8: TypeId = 3;
+const TYPE_I16: TypeId = 4;
+const TYPE_I32: TypeId = 5;
+const TYPE_I64: TypeId = 6;
+const TYPE_U8: TypeId = 7;
+const TYPE_U16: TypeId = 8;
+const TYPE_U32: TypeId = 9;
+const TYPE_U64: TypeId = 10;
+const TYPE_F32: TypeId = 11;
+const TYPE_F64: TypeId = 12;
+const TYPE_STR: TypeId = 13;
+const TYPE_OBJECT: TypeId = 14;
+const TYPE_FUNCTION: TypeId = 15;
+const TYPE_TYPE: TypeId = 16;
+const TYPE_ARRAY: TypeId = 17;
+const TYPE_ENUM: TypeId = 18;
+const TYPE_POINTER: TypeId = 19;
+
+enum BuiltinTypeKind {
+    Invalid,
+    Void,
+    Bool,
+    I8,
+    I16,
+    I32,
+    I64,
+    U8,
+    U16,
+    U32,
+    U64,
+    F32,
+    F64,
+    Str,
+    Object,
+    Function,
+    Type,
+    Array,
+    Enum,
+    Pointer,
+}
+
+struct BuiltinTypeInfo {
+    id: TypeId;
+    kind: BuiltinTypeKind;
+    size: u64;
+    alignment: u32;
+    name: str;
+}
+
+func kind_from_type_id(type_id: TypeId) -> BuiltinTypeKind {
+    if type_id == TYPE_VOID {
+        return BuiltinTypeKind.Void;
+    } else if type_id == TYPE_BOOL {
+        return BuiltinTypeKind.Bool;
+    } else if type_id == TYPE_I8 {
+        return BuiltinTypeKind.I8;
+    } else if type_id == TYPE_I16 {
+        return BuiltinTypeKind.I16;
+    } else if type_id == TYPE_I32 {
+        return BuiltinTypeKind.I32;
+    } else if type_id == TYPE_I64 {
+        return BuiltinTypeKind.I64;
+    } else if type_id == TYPE_U8 {
+        return BuiltinTypeKind.U8;
+    } else if type_id == TYPE_U16 {
+        return BuiltinTypeKind.U16;
+    } else if type_id == TYPE_U32 {
+        return BuiltinTypeKind.U32;
+    } else if type_id == TYPE_U64 {
+        return BuiltinTypeKind.U64;
+    } else if type_id == TYPE_F32 {
+        return BuiltinTypeKind.F32;
+    } else if type_id == TYPE_F64 {
+        return BuiltinTypeKind.F64;
+    } else if type_id == TYPE_STR {
+        return BuiltinTypeKind.Str;
+    } else if type_id == TYPE_OBJECT {
+        return BuiltinTypeKind.Object;
+    } else if type_id == TYPE_FUNCTION {
+        return BuiltinTypeKind.Function;
+    } else if type_id == TYPE_TYPE {
+        return BuiltinTypeKind.Type;
+    } else if type_id == TYPE_ARRAY {
+        return BuiltinTypeKind.Array;
+    } else if type_id == TYPE_ENUM {
+        return BuiltinTypeKind.Enum;
+    } else if type_id == TYPE_POINTER {
+        return BuiltinTypeKind.Pointer;
+    } else {
+        return BuiltinTypeKind.Invalid;
+    }
+}
+
+func type_name(type_id: TypeId) -> str {
+    if type_id == TYPE_VOID {
+        return "void";
+    } else if type_id == TYPE_BOOL {
+        return "bool";
+    } else if type_id == TYPE_I8 {
+        return "i8";
+    } else if type_id == TYPE_I16 {
+        return "i16";
+    } else if type_id == TYPE_I32 {
+        return "i32";
+    } else if type_id == TYPE_I64 {
+        return "i64";
+    } else if type_id == TYPE_U8 {
+        return "u8";
+    } else if type_id == TYPE_U16 {
+        return "u16";
+    } else if type_id == TYPE_U32 {
+        return "u32";
+    } else if type_id == TYPE_U64 {
+        return "u64";
+    } else if type_id == TYPE_F32 {
+        return "f32";
+    } else if type_id == TYPE_F64 {
+        return "f64";
+    } else if type_id == TYPE_STR {
+        return "str";
+    } else if type_id == TYPE_OBJECT {
+        return "object";
+    } else if type_id == TYPE_FUNCTION {
+        return "function";
+    } else if type_id == TYPE_TYPE {
+        return "type";
+    } else if type_id == TYPE_ARRAY {
+        return "array";
+    } else if type_id == TYPE_ENUM {
+        return "enum";
+    } else if type_id == TYPE_POINTER {
+        return "pointer";
+    } else {
+        return "invalid";
+    }
+}
+
+func type_size(type_id: TypeId) -> u64 {
+    if type_id == TYPE_VOID {
+        return 0;
+    } else if type_id == TYPE_BOOL {
+        return 1;
+    } else if type_id == TYPE_I8 {
+        return 1;
+    } else if type_id == TYPE_I16 {
+        return 2;
+    } else if type_id == TYPE_I32 {
+        return 4;
+    } else if type_id == TYPE_I64 {
+        return 8;
+    } else if type_id == TYPE_U8 {
+        return 1;
+    } else if type_id == TYPE_U16 {
+        return 2;
+    } else if type_id == TYPE_U32 {
+        return 4;
+    } else if type_id == TYPE_U64 {
+        return 8;
+    } else if type_id == TYPE_F32 {
+        return 4;
+    } else if type_id == TYPE_F64 {
+        return 8;
+    } else if type_id == TYPE_STR {
+        return 8;
+    } else if type_id == TYPE_OBJECT {
+        return 8;
+    } else if type_id == TYPE_FUNCTION {
+        return 8;
+    } else if type_id == TYPE_TYPE {
+        return 8;
+    } else if type_id == TYPE_ARRAY {
+        return 8;
+    } else if type_id == TYPE_ENUM {
+        return 8;
+    } else if type_id == TYPE_POINTER {
+        return 8;
+    } else {
+        return 0;
+    }
+}
+
+func type_alignment(type_id: TypeId) -> u32 {
+    if type_id == TYPE_VOID {
+        return 1;
+    } else if type_id == TYPE_BOOL {
+        return 1;
+    } else if type_id == TYPE_I8 {
+        return 1;
+    } else if type_id == TYPE_I16 {
+        return 2;
+    } else if type_id == TYPE_I32 {
+        return 4;
+    } else if type_id == TYPE_I64 {
+        return 8;
+    } else if type_id == TYPE_U8 {
+        return 1;
+    } else if type_id == TYPE_U16 {
+        return 2;
+    } else if type_id == TYPE_U32 {
+        return 4;
+    } else if type_id == TYPE_U64 {
+        return 8;
+    } else if type_id == TYPE_F32 {
+        return 4;
+    } else if type_id == TYPE_F64 {
+        return 8;
+    } else if type_id == TYPE_STR {
+        return 8;
+    } else if type_id == TYPE_OBJECT {
+        return 8;
+    } else if type_id == TYPE_FUNCTION {
+        return 8;
+    } else if type_id == TYPE_TYPE {
+        return 8;
+    } else if type_id == TYPE_ARRAY {
+        return 8;
+    } else if type_id == TYPE_ENUM {
+        return 8;
+    } else if type_id == TYPE_POINTER {
+        return 8;
+    } else {
+        return 1;
+    }
+}
+
+func is_numeric(type_id: TypeId) -> bool {
+    if type_id == TYPE_I8 {
+        return true;
+    } else if type_id == TYPE_I16 {
+        return true;
+    } else if type_id == TYPE_I32 {
+        return true;
+    } else if type_id == TYPE_I64 {
+        return true;
+    } else if type_id == TYPE_U8 {
+        return true;
+    } else if type_id == TYPE_U16 {
+        return true;
+    } else if type_id == TYPE_U32 {
+        return true;
+    } else if type_id == TYPE_U64 {
+        return true;
+    } else if type_id == TYPE_F32 {
+        return true;
+    } else if type_id == TYPE_F64 {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+func is_signed_integer(type_id: TypeId) -> bool {
+    if type_id == TYPE_I8 {
+        return true;
+    } else if type_id == TYPE_I16 {
+        return true;
+    } else if type_id == TYPE_I32 {
+        return true;
+    } else if type_id == TYPE_I64 {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+func is_unsigned_integer(type_id: TypeId) -> bool {
+    if type_id == TYPE_U8 {
+        return true;
+    } else if type_id == TYPE_U16 {
+        return true;
+    } else if type_id == TYPE_U32 {
+        return true;
+    } else if type_id == TYPE_U64 {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+func is_floating_point(type_id: TypeId) -> bool {
+    if type_id == TYPE_F32 {
+        return true;
+    } else if type_id == TYPE_F64 {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+func is_reference_like(type_id: TypeId) -> bool {
+    if type_id == TYPE_STR {
+        return true;
+    } else if type_id == TYPE_OBJECT {
+        return true;
+    } else if type_id == TYPE_FUNCTION {
+        return true;
+    } else if type_id == TYPE_TYPE {
+        return true;
+    } else if type_id == TYPE_ARRAY {
+        return true;
+    } else if type_id == TYPE_ENUM {
+        return true;
+    } else if type_id == TYPE_POINTER {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+func get_builtin_type_info(type_id: TypeId) -> BuiltinTypeInfo {
+    return BuiltinTypeInfo {
+        id: type_id,
+        kind: kind_from_type_id(type_id),
+        size: type_size(type_id),
+        alignment: type_alignment(type_id),
+        name: type_name(type_id),
+    };
+}

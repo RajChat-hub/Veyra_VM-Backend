@@ -1,0 +1,75 @@
+module sys.fs;
+
+extern func veyra_fs_exists(path: str) -> bool;
+extern func veyra_fs_is_file(path: str) -> bool;
+extern func veyra_fs_is_dir(path: str) -> bool;
+extern func veyra_fs_create_dir(path: str) -> bool;
+extern func veyra_fs_remove_file(path: str) -> bool;
+extern func veyra_fs_remove_dir(path: str) -> bool;
+extern func veyra_fs_rename(from_path: str, to_path: str) -> bool;
+extern func veyra_fs_copy_file(from_path: str, to_path: str) -> bool;
+extern func veyra_fs_file_size(path: str) -> u64;
+extern func veyra_fs_current_dir() -> str;
+extern func veyra_fs_set_current_dir(path: str) -> bool;
+
+struct FileInfo {
+    exists: bool;
+    is_file: bool;
+    is_dir: bool;
+    size: u64;
+    path: str;
+}
+
+func exists(path: str) -> bool {
+    return veyra_fs_exists(path);
+}
+
+func is_file(path: str) -> bool {
+    return veyra_fs_is_file(path);
+}
+
+func is_dir(path: str) -> bool {
+    return veyra_fs_is_dir(path);
+}
+
+func create_dir(path: str) -> bool {
+    return veyra_fs_create_dir(path);
+}
+
+func remove_file(path: str) -> bool {
+    return veyra_fs_remove_file(path);
+}
+
+func remove_dir(path: str) -> bool {
+    return veyra_fs_remove_dir(path);
+}
+
+func rename(from_path: str, to_path: str) -> bool {
+    return veyra_fs_rename(from_path, to_path);
+}
+
+func copy_file(from_path: str, to_path: str) -> bool {
+    return veyra_fs_copy_file(from_path, to_path);
+}
+
+func file_size(path: str) -> u64 {
+    return veyra_fs_file_size(path);
+}
+
+func current_dir() -> str {
+    return veyra_fs_current_dir();
+}
+
+func set_current_dir(path: str) -> bool {
+    return veyra_fs_set_current_dir(path);
+}
+
+func file_info(path: str) -> FileInfo {
+    return FileInfo {
+        exists: veyra_fs_exists(path),
+        is_file: veyra_fs_is_file(path),
+        is_dir: veyra_fs_is_dir(path),
+        size: veyra_fs_file_size(path),
+        path: path
+    };
+}

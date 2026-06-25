@@ -1,0 +1,134 @@
+module sys.os;
+
+import sys.env;
+import sys.fs;
+import sys.io;
+
+const OS_KIND_UNKNOWN: i32 = 0;
+const OS_KIND_WINDOWS: i32 = 1;
+const OS_KIND_LINUX: i32 = 2;
+const OS_KIND_MACOS: i32 = 3;
+
+const ARCH_KIND_UNKNOWN: i32 = 0;
+const ARCH_KIND_X86: i32 = 1;
+const ARCH_KIND_X64: i32 = 2;
+const ARCH_KIND_ARM64: i32 = 3;
+
+extern func veyra_os_name() -> str;
+extern func veyra_os_family() -> str;
+extern func veyra_os_arch() -> str;
+extern func veyra_os_path_separator() -> str;
+extern func veyra_os_line_separator() -> str;
+extern func veyra_os_exit(code: i32);
+extern func veyra_os_get_pid() -> i64;
+extern func veyra_os_get_ppid() -> i64;
+extern func veyra_os_exec(command: str) -> i32;
+extern func veyra_os_sleep_millis(value: u64);
+extern func veyra_os_home_dir() -> str;
+extern func veyra_os_temp_dir() -> str;
+
+struct OsInfo {
+    name: str;
+    family: str;
+    arch: str;
+    path_separator: str;
+    line_separator: str;
+}
+
+func name() -> str {
+    return veyra_os_name();
+}
+
+func family() -> str {
+    return veyra_os_family();
+}
+
+func arch() -> str {
+    return veyra_os_arch();
+}
+
+func path_separator() -> str {
+    return veyra_os_path_separator();
+}
+
+func line_separator() -> str {
+    return veyra_os_line_separator();
+}
+
+func exit(code: i32) {
+    veyra_os_exit(code);
+}
+
+func pid() -> i64 {
+    return veyra_os_get_pid();
+}
+
+func ppid() -> i64 {
+    return veyra_os_get_ppid();
+}
+
+func exec(command: str) -> i32 {
+    return veyra_os_exec(command);
+}
+
+func sleep_millis(value: u64) {
+    veyra_os_sleep_millis(value);
+}
+
+func home_dir() -> str {
+    return veyra_os_home_dir();
+}
+
+func temp_dir() -> str {
+    return veyra_os_temp_dir();
+}
+
+func info() -> OsInfo {
+    return OsInfo {
+        name: veyra_os_name(),
+        family: veyra_os_family(),
+        arch: veyra_os_arch(),
+        path_separator: veyra_os_path_separator(),
+        line_separator: veyra_os_line_separator()
+    };
+}
+
+func is_windows() -> bool {
+    if veyra_os_name() == "windows" {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+func is_linux() -> bool {
+    if veyra_os_name() == "linux" {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+func is_macos() -> bool {
+    if veyra_os_name() == "macos" {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+func is_unix_like() -> bool {
+    if veyra_os_family() == "unix" {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+func print_info() {
+    sys.io.println("os.name     = " + veyra_os_name());
+    sys.io.println("os.family   = " + veyra_os_family());
+    sys.io.println("os.arch     = " + veyra_os_arch());
+    sys.io.println("os.home_dir = " + veyra_os_home_dir());
+    sys.io.println("os.temp_dir = " + veyra_os_temp_dir());
+}

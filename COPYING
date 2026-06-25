@@ -1,0 +1,470 @@
+Veyra
+Copying and Distribution Terms
+SalesAutoMate(TM) / Rajdeep Chatterjee
+
+Copyright (C) 2025-2026
+Rajdeep Chatterjee / SalesAutoMate(TM)
+
+Contact:
+- rc9775295@gmail.com
+- chatterjeerajdeep124@gmail.com
+- Mobile: +91 6290438491
+
+-------------------------------------------------------------------------------
+1. Purpose of this File
+-------------------------------------------------------------------------------
+
+This COPYING file explains how Veyra may be copied, distributed, modified,
+used, and integrated under the project’s dual-license model.
+
+This file is intended to be read together with:
+
+- LICENSE
+- README.md
+- ROADMAP.md
+- SECURITY.md
+- CHANGELOG.md
+
+If any packaged release also includes additional commercial terms, customer
+agreements, or enterprise contracts, those terms may add rights or obligations
+for that specific distribution.
+
+-------------------------------------------------------------------------------
+2. Project Identity
+-------------------------------------------------------------------------------
+
+Project name:
+- Veyra
+
+Project category:
+- programming language
+- compiler toolchain
+- runtime
+- standard library
+- development tools
+- supporting documentation
+
+Vendor / brand:
+- SalesAutoMate(TM)
+
+Primary author / owner:
+- Rajdeep Chatterjee
+
+Veyra is a source-available dual-license project. It is designed to support:
+
+- community learning and open collaboration under a community license
+- protected commercial usage under a commercial license
+
+-------------------------------------------------------------------------------
+3. Dual-License Structure
+-------------------------------------------------------------------------------
+
+Veyra is distributed under a dual-license model:
+
+A. Community License
+B. Commercial License
+
+The exact grant and restrictions are defined in the LICENSE file.
+
+In simple terms:
+
+- individual learning, source study, experimentation, educational review,
+  and eligible community use are governed by the Community License
+- commercial, business, organizational, proprietary, or closed redistribution
+  use is governed by the Commercial License unless separately permitted
+
+If you are unsure which side applies to you, treat your use as commercial
+until clarified by the copyright holder.
+
+-------------------------------------------------------------------------------
+4. What "Copying" Means
+-------------------------------------------------------------------------------
+
+For purposes of this project, "copying" includes, but is not limited to:
+
+- downloading the source tree
+- cloning a repository
+- mirroring the repository
+- redistributing archives
+- copying files into another repository
+- bundling the source into software distributions
+- shipping binaries produced from the source
+- embedding project code in another codebase
+- copying documentation, build logic, examples, or runtime code
+- copying substantial portions of the language, runtime, or tooling
+- creating internal or external modified forks
+
+-------------------------------------------------------------------------------
+5. Rights Reserved
+-------------------------------------------------------------------------------
+
+Unless a license explicitly grants a right, that right is reserved.
+
+This includes, without limitation, reservation of rights over:
+
+- project name and branding
+- SalesAutoMate(TM) mark
+- Veyra name, identity, and product positioning
+- documentation packaging and presentation
+- commercial bundling rights
+- trademark-style presentation rights
+- proprietary add-ons, future editions, and enterprise distributions
+- support, certification, and official release branding
+
+No implied trademark license is granted by possession of the source.
+
+-------------------------------------------------------------------------------
+6. Community Copying
+-------------------------------------------------------------------------------
+
+Under the Community License, eligible users may generally copy the source for
+purposes such as:
+
+- personal study
+- education
+- research
+- non-commercial experimentation
+- language design analysis
+- hobby development where permitted by the license
+- local modification for personal or permitted community use
+- bug reporting and patch contribution workflows
+- sharing permitted source copies under the same community terms
+
+However, community copying does not automatically grant permission to:
+
+- sell the software
+- embed it in proprietary commercial products
+- remove attribution
+- rebrand the project as an official distribution
+- distribute modified versions under misleading names
+- claim official vendor status
+- bypass commercial licensing obligations
+
+Always follow the exact conditions in LICENSE.
+
+-------------------------------------------------------------------------------
+7. Commercial Copying
+-------------------------------------------------------------------------------
+
+Commercial copying includes use cases such as:
+
+- internal company use tied to commercial activity
+- paid development based on Veyra
+- bundling with proprietary applications
+- shipping binaries to customers
+- SaaS, hosted tooling, or platform integration
+- enterprise product embedding
+- OEM redistribution
+- paid consulting deliverables built around direct Veyra integration
+- closed-source derivative distribution
+- branded redistribution for revenue or operational commercial advantage
+
+These activities require a valid commercial right, commercial agreement, or
+other explicit written permission from the copyright holder unless the LICENSE
+file clearly says otherwise.
+
+If your use generates revenue, supports commercial services, or is part of a
+business workflow, assume commercial terms apply.
+
+-------------------------------------------------------------------------------
+8. Modified Copies
+-------------------------------------------------------------------------------
+
+You may create modified copies only as allowed by the relevant license.
+
+Conditions for modified copies generally include:
+
+- preserving copyright notices
+- preserving license and attribution notices
+- marking significant modifications when redistributed
+- not misrepresenting modified builds as official releases
+- not implying endorsement by Rajdeep Chatterjee or SalesAutoMate(TM)
+- not removing or falsifying origin information
+- not using project marks in a misleading way
+
+Recommended practice for modified distributions:
+
+- clearly label the distribution as modified
+- document major changes
+- preserve original notices
+- include the original LICENSE and this COPYING file where appropriate
+
+-------------------------------------------------------------------------------
+9. Source and Binary Redistribution
+-------------------------------------------------------------------------------
+
+If redistribution is allowed under your applicable license, then:
+
+A. Source redistribution should include:
+- LICENSE
+- COPYING
+- copyright notices
+- attribution notices
+- modification notices where applicable
+
+B. Binary redistribution should include:
+- appropriate attribution
+- license notice
+- a copy of applicable legal terms where required
+- a clear statement if the binary is unofficial or modified
+
+Redistributors are responsible for complying with all third-party dependency
+licenses bundled with or linked to the project.
+
+-------------------------------------------------------------------------------
+10. Documentation Copying
+-------------------------------------------------------------------------------
+
+Project documentation, design notes, architecture descriptions, build files,
+and text assets are part of the Veyra project and are protected together with
+the codebase unless stated otherwise.
+
+Copying documentation into another project, article, or commercial product is
+not automatically unrestricted merely because it is text.
+
+Reasonable quotation, commentary, review, and educational reference may be
+permitted by law or by the applicable license, but wholesale copying of
+documentation, structure, or branded presentation is not automatically granted.
+
+-------------------------------------------------------------------------------
+11. Runtime and Standard Library Copying
+-------------------------------------------------------------------------------
+
+The runtime, standard library, generated bindings, ABI surfaces, and language
+support code are all part of the protected Veyra system.
+
+This means the following may require license compliance just like the compiler
+itself:
+
+- runtime headers
+- runtime source files
+- generated helper glue
+- stdlib source modules
+- compiler support tables
+- builtins definitions
+- emitted support stubs if they contain protected project code
+
+If you plan to embed or redistribute these pieces, verify your rights under
+the active license.
+
+-------------------------------------------------------------------------------
+12. Tools, Build Scripts, and Project Layout
+-------------------------------------------------------------------------------
+
+The project structure, build scripts, helper modules, and tools are important
+parts of the system and are not automatically public-domain material.
+
+This includes, for example:
+
+- root CMake logic
+- cmake helper modules
+- generator utilities
+- tool entry points
+- release packaging scripts
+- format/update scripts
+- diagnostics tables and generators
+
+Copying these into another project still falls under the applicable license.
+
+-------------------------------------------------------------------------------
+13. Third-Party Components
+-------------------------------------------------------------------------------
+
+Veyra may reference or integrate third-party software, libraries, or toolchains,
+including but not limited to LLVM and Clang related integrations.
+
+Those third-party components remain governed by their own licenses.
+
+This COPYING file does not override third-party license terms.
+
+You are responsible for:
+
+- identifying third-party components
+- complying with their licenses
+- preserving required notices
+- respecting any separate attribution or redistribution obligations
+
+-------------------------------------------------------------------------------
+14. Contributions
+-------------------------------------------------------------------------------
+
+Unless a separate contributor agreement says otherwise, any contribution
+submitted to Veyra is understood to be offered with the right for the project
+owner to review, modify, reject, merge, publish, relicense as part of the
+project’s dual-license structure, and distribute as part of official Veyra
+releases.
+
+By contributing code, documentation, fixes, tests, or design material, you
+represent that:
+
+- you have the right to submit that material
+- the submission does not knowingly violate third-party rights
+- the project may store, review, modify, and redistribute it as part of Veyra
+
+If a stricter formal contribution process is adopted later, that future process
+may add extra requirements.
+
+-------------------------------------------------------------------------------
+15. No Automatic Patent Grant Beyond License Terms
+-------------------------------------------------------------------------------
+
+This COPYING file itself does not create any standalone patent license.
+
+If the LICENSE grants any patent rights, those rights exist only to the extent
+expressly stated there.
+
+No broader patent promise should be inferred from project publication,
+discussion, examples, or acceptance of contributions.
+
+-------------------------------------------------------------------------------
+16. Branding and Naming Restrictions
+-------------------------------------------------------------------------------
+
+You may not use the following in a misleading, deceptive, or endorsement-like
+manner without permission:
+
+- SalesAutoMate(TM)
+- Veyra
+- official Veyra branding
+- claims of official certification, approval, partnership, or maintained status
+
+Examples of prohibited misleading presentation include:
+
+- calling a fork "official Veyra" when it is not
+- using the project identity to sell unrelated modified software
+- redistributing altered builds without clearly marking them as altered
+- presenting commercial forks as if directly shipped by the copyright holder
+
+Reasonable factual references such as "based on Veyra" or "compatible with
+Veyra source layout" are generally acceptable where lawful and not deceptive,
+subject to the governing license and trademark principles.
+
+-------------------------------------------------------------------------------
+17. No Warranty
+-------------------------------------------------------------------------------
+
+Unless separately agreed in writing, Veyra is provided on an "AS IS" basis.
+
+That means, to the maximum extent permitted by law:
+
+- no warranty of merchantability
+- no warranty of fitness for a particular purpose
+- no warranty of non-infringement
+- no warranty of correctness
+- no warranty of availability
+- no warranty that the software is production-ready
+- no warranty that any roadmap item will be completed
+
+You assume responsibility for your own use, integration, compilation,
+deployment, and security review.
+
+-------------------------------------------------------------------------------
+18. Limitation of Liability
+-------------------------------------------------------------------------------
+
+To the maximum extent permitted by law, the copyright holder, vendor, and
+contributors shall not be liable for damages arising from use, copying,
+modification, distribution, or inability to use the project.
+
+This includes, without limitation:
+
+- direct damages
+- indirect damages
+- incidental damages
+- consequential damages
+- business interruption
+- data loss
+- system failures
+- contract loss
+- deployment loss
+- integration failures
+
+If a separate commercial agreement provides stronger commitments, that separate
+agreement controls for that commercial relationship.
+
+-------------------------------------------------------------------------------
+19. Future Project Evolution
+-------------------------------------------------------------------------------
+
+Veyra is an evolving project.
+
+The project currently follows a native-compiler-oriented architecture, but the
+long-term plan may shift toward a VM-style backend architecture, including:
+
+- VeyraVM
+- class emitter / class file generation
+- managed execution model
+- frontend preservation with backend evolution
+
+This future technical shift does not reduce or waive the legal protections,
+ownership, or licensing model of the project.
+
+Future releases may add:
+
+- enterprise editions
+- commercial runtime additions
+- alternative backends
+- VM components
+- packaging tools
+- support offerings
+- updated legal terms for new distributions
+
+-------------------------------------------------------------------------------
+20. Compliance Expectations
+-------------------------------------------------------------------------------
+
+If you copy or redistribute Veyra, you should at minimum:
+
+- read LICENSE
+- preserve notices
+- keep attribution intact
+- avoid misleading branding use
+- confirm whether your use is commercial
+- comply with third-party licenses
+- document major modifications
+- contact the copyright holder when in doubt
+
+-------------------------------------------------------------------------------
+21. Contact for Permissions and Commercial Use
+-------------------------------------------------------------------------------
+
+For licensing questions, commercial permissions, dual-license clarification,
+OEM use, redistribution rights, or special exceptions, contact:
+
+Rajdeep Chatterjee  
+SalesAutoMate(TM)
+
+Email:
+- rc9775295@gmail.com
+- chatterjeerajdeep124@gmail.com
+
+Mobile:
+- +91 6290438491
+
+-------------------------------------------------------------------------------
+22. Short Practical Summary
+-------------------------------------------------------------------------------
+
+In practical terms:
+
+- you may not assume Veyra is unrestricted just because source code exists
+- community use follows the community side of the dual-license
+- commercial use requires commercial rights unless explicitly allowed
+- modified copies must preserve attribution and avoid misleading branding
+- documentation, runtime, stdlib, and tooling are also covered project assets
+- all ungranted rights remain reserved
+
+-------------------------------------------------------------------------------
+23. Final Notice
+-------------------------------------------------------------------------------
+
+This file is a project-level copying notice for Veyra.
+
+For actual controlling grant language, restrictions, and commercial/community
+terms, the LICENSE file remains the main legal reference.
+
+If this COPYING file and the LICENSE ever appear to conflict, interpret them in
+the way that preserves the copyright holder’s rights unless a written agreement
+states otherwise.
+
+End of COPYING

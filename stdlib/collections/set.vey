@@ -1,0 +1,89 @@
+module collections.set;
+
+extern func veyra_set_str_new() -> i64;
+extern func veyra_set_str_free(handle: i64);
+extern func veyra_set_str_len(handle: i64) -> u64;
+extern func veyra_set_str_contains(handle: i64, value: str) -> bool;
+extern func veyra_set_str_insert(handle: i64, value: str) -> bool;
+extern func veyra_set_str_remove(handle: i64, value: str) -> bool;
+extern func veyra_set_str_clear(handle: i64);
+
+extern func veyra_set_i32_new() -> i64;
+extern func veyra_set_i32_free(handle: i64);
+extern func veyra_set_i32_len(handle: i64) -> u64;
+extern func veyra_set_i32_contains(handle: i64, value: i32) -> bool;
+extern func veyra_set_i32_insert(handle: i64, value: i32) -> bool;
+extern func veyra_set_i32_remove(handle: i64, value: i32) -> bool;
+extern func veyra_set_i32_clear(handle: i64);
+
+struct StrSet {
+    handle: i64;
+}
+
+struct I32Set {
+    handle: i64;
+}
+
+func str_set_new() -> StrSet {
+    return StrSet { handle: veyra_set_str_new() };
+}
+
+func str_set_free(set: StrSet) {
+    veyra_set_str_free(set.handle);
+}
+
+func str_set_len(set: StrSet) -> u64 {
+    return veyra_set_str_len(set.handle);
+}
+
+func str_set_is_empty(set: StrSet) -> bool {
+    return str_set_len(set) == 0;
+}
+
+func str_set_contains(set: StrSet, value: str) -> bool {
+    return veyra_set_str_contains(set.handle, value);
+}
+
+func str_set_insert(set: StrSet, value: str) -> bool {
+    return veyra_set_str_insert(set.handle, value);
+}
+
+func str_set_remove(set: StrSet, value: str) -> bool {
+    return veyra_set_str_remove(set.handle, value);
+}
+
+func str_set_clear(set: StrSet) {
+    veyra_set_str_clear(set.handle);
+}
+
+func i32_set_new() -> I32Set {
+    return I32Set { handle: veyra_set_i32_new() };
+}
+
+func i32_set_free(set: I32Set) {
+    veyra_set_i32_free(set.handle);
+}
+
+func i32_set_len(set: I32Set) -> u64 {
+    return veyra_set_i32_len(set.handle);
+}
+
+func i32_set_is_empty(set: I32Set) -> bool {
+    return i32_set_len(set) == 0;
+}
+
+func i32_set_contains(set: I32Set, value: i32) -> bool {
+    return veyra_set_i32_contains(set.handle, value);
+}
+
+func i32_set_insert(set: I32Set, value: i32) -> bool {
+    return veyra_set_i32_insert(set.handle, value);
+}
+
+func i32_set_remove(set: I32Set, value: i32) -> bool {
+    return veyra_set_i32_remove(set.handle, value);
+}
+
+func i32_set_clear(set: I32Set) {
+    veyra_set_i32_clear(set.handle);
+}

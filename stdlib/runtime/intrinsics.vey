@@ -1,0 +1,135 @@
+module runtime.intrinsics;
+
+extern func panic_i32(code: i32) -> void;
+extern func abort() -> void;
+
+extern func print_bool(value: bool) -> void;
+extern func print_i32(value: i32) -> void;
+extern func print_i64(value: i64) -> void;
+extern func print_u32(value: u32) -> void;
+extern func print_u64(value: u64) -> void;
+extern func print_f32(value: f32) -> void;
+extern func print_f64(value: f64) -> void;
+extern func print_str(value: str) -> void;
+
+extern func println_bool(value: bool) -> void;
+extern func println_i32(value: i32) -> void;
+extern func println_i64(value: i64) -> void;
+extern func println_u32(value: u32) -> void;
+extern func println_u64(value: u64) -> void;
+extern func println_f32(value: f32) -> void;
+extern func println_f64(value: f64) -> void;
+extern func println_str(value: str) -> void;
+
+extern func string_length(value: str) -> u64;
+extern func string_concat(a: str, b: str) -> str;
+
+extern func ref_eq_str(a: str, b: str) -> bool;
+
+extern func i32_add(a: i32, b: i32) -> i32;
+extern func i32_sub(a: i32, b: i32) -> i32;
+extern func i32_mul(a: i32, b: i32) -> i32;
+extern func i32_div(a: i32, b: i32) -> i32;
+
+extern func i64_add(a: i64, b: i64) -> i64;
+extern func i64_sub(a: i64, b: i64) -> i64;
+extern func i64_mul(a: i64, b: i64) -> i64;
+extern func i64_div(a: i64, b: i64) -> i64;
+
+extern func f32_add(a: f32, b: f32) -> f32;
+extern func f32_sub(a: f32, b: f32) -> f32;
+extern func f32_mul(a: f32, b: f32) -> f32;
+extern func f32_div(a: f32, b: f32) -> f32;
+
+extern func f64_add(a: f64, b: f64) -> f64;
+extern func f64_sub(a: f64, b: f64) -> f64;
+extern func f64_mul(a: f64, b: f64) -> f64;
+extern func f64_div(a: f64, b: f64) -> f64;
+
+func panic(code: i32) -> void {
+    panic_i32(code);
+}
+
+func print_line(value: str) -> void {
+    println_str(value);
+}
+
+func print_text(value: str) -> void {
+    print_str(value);
+}
+
+func strlen(value: str) -> u64 {
+    return string_length(value);
+}
+
+func strcat(a: str, b: str) -> str {
+    return string_concat(a, b);
+}
+
+func same_string_ref(a: str, b: str) -> bool {
+    return ref_eq_str(a, b);
+}
+
+func add_i32(a: i32, b: i32) -> i32 {
+    return i32_add(a, b);
+}
+
+func sub_i32(a: i32, b: i32) -> i32 {
+    return i32_sub(a, b);
+}
+
+func mul_i32(a: i32, b: i32) -> i32 {
+    return i32_mul(a, b);
+}
+
+func div_i32(a: i32, b: i32) -> i32 {
+    return i32_div(a, b);
+}
+
+func add_i64(a: i64, b: i64) -> i64 {
+    return i64_add(a, b);
+}
+
+func sub_i64(a: i64, b: i64) -> i64 {
+    return i64_sub(a, b);
+}
+
+func mul_i64(a: i64, b: i64) -> i64 {
+    return i64_mul(a, b);
+}
+
+func div_i64(a: i64, b: i64) -> i64 {
+    return i64_div(a, b);
+}
+
+func add_f32(a: f32, b: f32) -> f32 {
+    return f32_add(a, b);
+}
+
+func sub_f32(a: f32, b: f32) -> f32 {
+    return f32_sub(a, b);
+}
+
+func mul_f32(a: f32, b: f32) -> f32 {
+    return f32_mul(a, b);
+}
+
+func div_f32(a: f32, b: f32) -> f32 {
+    return f32_div(a, b);
+}
+
+func add_f64(a: f64, b: f64) -> f64 {
+    return f64_add(a, b);
+}
+
+func sub_f64(a: f64, b: f64) -> f64 {
+    return f64_sub(a, b);
+}
+
+func mul_f64(a: f64, b: f64) -> f64 {
+    return f64_mul(a, b);
+}
+
+func div_f64(a: f64, b: f64) -> f64 {
+    return f64_div(a, b);
+}

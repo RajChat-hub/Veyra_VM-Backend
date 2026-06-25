@@ -1,0 +1,101 @@
+module core.result;
+
+enum ResultI32I32 {
+    Ok(i32),
+    Err(i32),
+}
+
+enum ResultI64I32 {
+    Ok(i64),
+    Err(i32),
+}
+
+enum ResultU64I32 {
+    Ok(u64),
+    Err(i32),
+}
+
+enum ResultF64I32 {
+    Ok(f64),
+    Err(i32),
+}
+
+enum ResultBoolI32 {
+    Ok(bool),
+    Err(i32),
+}
+
+enum ResultStrI32 {
+    Ok(str),
+    Err(i32),
+}
+
+const RESULT_ERROR_UNKNOWN: i32 = 1;
+const RESULT_ERROR_INVALID_ARGUMENT: i32 = 2;
+const RESULT_ERROR_OUT_OF_RANGE: i32 = 3;
+const RESULT_ERROR_OVERFLOW: i32 = 4;
+const RESULT_ERROR_IO: i32 = 5;
+
+func result_i32_ok(value: i32) -> ResultI32I32 {
+    return ResultI32I32.Ok(value);
+}
+
+func result_i32_err(code: i32) -> ResultI32I32 {
+    return ResultI32I32.Err(code);
+}
+
+func result_i64_ok(value: i64) -> ResultI64I32 {
+    return ResultI64I32.Ok(value);
+}
+
+func result_i64_err(code: i32) -> ResultI64I32 {
+    return ResultI64I32.Err(code);
+}
+
+func result_u64_ok(value: u64) -> ResultU64I32 {
+    return ResultU64I32.Ok(value);
+}
+
+func result_u64_err(code: i32) -> ResultU64I32 {
+    return ResultU64I32.Err(code);
+}
+
+func result_f64_ok(value: f64) -> ResultF64I32 {
+    return ResultF64I32.Ok(value);
+}
+
+func result_f64_err(code: i32) -> ResultF64I32 {
+    return ResultF64I32.Err(code);
+}
+
+func result_bool_ok(value: bool) -> ResultBoolI32 {
+    return ResultBoolI32.Ok(value);
+}
+
+func result_bool_err(code: i32) -> ResultBoolI32 {
+    return ResultBoolI32.Err(code);
+}
+
+func result_str_ok(value: str) -> ResultStrI32 {
+    return ResultStrI32.Ok(value);
+}
+
+func result_str_err(code: i32) -> ResultStrI32 {
+    return ResultStrI32.Err(code);
+}
+
+func result_error_is_success(code: i32) -> bool {
+    if code == 0 {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+func result_error_is_failure(code: i32) -> bool {
+    if code != 0 {
+        return true;
+    } else {
+        return false;
+    }
+}

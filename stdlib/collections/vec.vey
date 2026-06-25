@@ -1,0 +1,166 @@
+module collections.vec;
+
+import core.array;
+import core.option;
+
+extern func veyra_vec_i32_new() -> i64;
+extern func veyra_vec_i32_with_capacity(capacity: u64) -> i64;
+extern func veyra_vec_i32_free(handle: i64);
+extern func veyra_vec_i32_len(handle: i64) -> u64;
+extern func veyra_vec_i32_capacity(handle: i64) -> u64;
+extern func veyra_vec_i32_push(handle: i64, value: i32) -> bool;
+extern func veyra_vec_i32_pop(handle: i64) -> i32;
+extern func veyra_vec_i32_get(handle: i64, index: u64) -> i32;
+extern func veyra_vec_i32_set(handle: i64, index: u64, value: i32) -> bool;
+extern func veyra_vec_i32_clear(handle: i64);
+extern func veyra_vec_i32_empty(handle: i64) -> bool;
+
+extern func veyra_vec_str_new() -> i64;
+extern func veyra_vec_str_with_capacity(capacity: u64) -> i64;
+extern func veyra_vec_str_free(handle: i64);
+extern func veyra_vec_str_len(handle: i64) -> u64;
+extern func veyra_vec_str_capacity(handle: i64) -> u64;
+extern func veyra_vec_str_push(handle: i64, value: str) -> bool;
+extern func veyra_vec_str_pop(handle: i64) -> str;
+extern func veyra_vec_str_get(handle: i64, index: u64) -> str;
+extern func veyra_vec_str_set(handle: i64, index: u64, value: str) -> bool;
+extern func veyra_vec_str_clear(handle: i64);
+extern func veyra_vec_str_empty(handle: i64) -> bool;
+
+struct VecI32 {
+    handle: i64;
+}
+
+struct VecStr {
+    handle: i64;
+}
+
+struct VecI32Iter {
+    vec: VecI32;
+    index: u64;
+}
+
+struct VecStrIter {
+    vec: VecStr;
+    index: u64;
+}
+
+func vec_i32_new() -> VecI32 {
+    return VecI32 { handle: veyra_vec_i32_new() };
+}
+
+func vec_i32_with_capacity(capacity: u64) -> VecI32 {
+    return VecI32 { handle: veyra_vec_i32_with_capacity(capacity) };
+}
+
+func vec_i32_free(vec: VecI32) {
+    veyra_vec_i32_free(vec.handle);
+}
+
+func vec_i32_len(vec: VecI32) -> u64 {
+    return veyra_vec_i32_len(vec.handle);
+}
+
+func vec_i32_capacity(vec: VecI32) -> u64 {
+    return veyra_vec_i32_capacity(vec.handle);
+}
+
+func vec_i32_is_empty(vec: VecI32) -> bool {
+    return veyra_vec_i32_empty(vec.handle);
+}
+
+func vec_i32_push(vec: VecI32, value: i32) -> bool {
+    return veyra_vec_i32_push(vec.handle, value);
+}
+
+func vec_i32_pop(vec: VecI32) -> i32 {
+    return veyra_vec_i32_pop(vec.handle);
+}
+
+func vec_i32_get(vec: VecI32, index: u64) -> i32 {
+    return veyra_vec_i32_get(vec.handle, index);
+}
+
+func vec_i32_set(vec: VecI32, index: u64, value: i32) -> bool {
+    return veyra_vec_i32_set(vec.handle, index, value);
+}
+
+func vec_i32_clear(vec: VecI32) {
+    veyra_vec_i32_clear(vec.handle);
+}
+
+func vec_i32_iter(vec: VecI32) -> VecI32Iter {
+    return VecI32Iter { vec: vec, index: 0 };
+}
+
+func vec_i32_iter_has_next(iter: VecI32Iter) -> bool {
+    return iter.index < vec_i32_len(iter.vec);
+}
+
+func vec_i32_iter_next(iter: VecI32Iter) -> i32 {
+    return vec_i32_get(iter.vec, iter.index);
+}
+
+func vec_i32_iter_advance(iter: VecI32Iter) -> VecI32Iter {
+    return VecI32Iter { vec: iter.vec, index: iter.index + 1 };
+}
+
+func vec_str_new() -> VecStr {
+    return VecStr { handle: veyra_vec_str_new() };
+}
+
+func vec_str_with_capacity(capacity: u64) -> VecStr {
+    return VecStr { handle: veyra_vec_str_with_capacity(capacity) };
+}
+
+func vec_str_free(vec: VecStr) {
+    veyra_vec_str_free(vec.handle);
+}
+
+func vec_str_len(vec: VecStr) -> u64 {
+    return veyra_vec_str_len(vec.handle);
+}
+
+func vec_str_capacity(vec: VecStr) -> u64 {
+    return veyra_vec_str_capacity(vec.handle);
+}
+
+func vec_str_is_empty(vec: VecStr) -> bool {
+    return veyra_vec_str_empty(vec.handle);
+}
+
+func vec_str_push(vec: VecStr, value: str) -> bool {
+    return veyra_vec_str_push(vec.handle, value);
+}
+
+func vec_str_pop(vec: VecStr) -> str {
+    return veyra_vec_str_pop(vec.handle);
+}
+
+func vec_str_get(vec: VecStr, index: u64) -> str {
+    return veyra_vec_str_get(vec.handle, index);
+}
+
+func vec_str_set(vec: VecStr, index: u64, value: str) -> bool {
+    return veyra_vec_str_set(vec.handle, index, value);
+}
+
+func vec_str_clear(vec: VecStr) {
+    veyra_vec_str_clear(vec.handle);
+}
+
+func vec_str_iter(vec: VecStr) -> VecStrIter {
+    return VecStrIter { vec: vec, index: 0 };
+}
+
+func vec_str_iter_has_next(iter: VecStrIter) -> bool {
+    return iter.index < vec_str_len(iter.vec);
+}
+
+func vec_str_iter_next(iter: VecStrIter) -> str {
+    return vec_str_get(iter.vec, iter.index);
+}
+
+func vec_str_iter_advance(iter: VecStrIter) -> VecStrIter {
+    return VecStrIter { vec: iter.vec, index: iter.index + 1 };
+}

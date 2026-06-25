@@ -1,0 +1,161 @@
+module internal.vm_support;
+
+import runtime.intrinsics;
+import runtime.reflection;
+import internal.builtin_types;
+
+type ThreadId = u32;
+type ModuleId = u32;
+type FunctionId = u32;
+type TypeId = u32;
+type InstructionPointer = u64;
+
+enum VMThreadState {
+    New,
+    Ready,
+    Running,
+    Suspended,
+    Completed,
+    Failed,
+}
+
+struct VMThreadSnapshot {
+    thread_id: ThreadId;
+    module_id: ModuleId;
+    function_id: FunctionId;
+    instruction_pointer: InstructionPointer;
+}
+
+extern func vm_thread_id() -> ThreadId;
+extern func vm_module_count() -> u64;
+extern func vm_has_module(module_id: ModuleId) -> bool;
+extern func vm_current_module_id() -> ModuleId;
+extern func vm_current_function_index() -> FunctionId;
+extern func vm_instruction_pointer() -> InstructionPointer;
+extern func vm_yield() -> void;
+extern func vm_abort() -> void;
+extern func vm_panic(code: i32) -> void;
+
+func current_thread_id() -> ThreadId {
+    return vm_thread_id();
+}
+
+func current_module_id() -> ModuleId {
+    return vm_current_module_id();
+}
+
+func current_function_id() -> FunctionId {
+    return vm_current_function_index();
+}
+
+func current_ip() -> InstructionPointer {
+    return vm_instruction_pointer();
+}
+
+func module_count() -> u64 {
+    return vm_module_count();
+}
+
+func module_exists(module_id: ModuleId) -> bool {
+    return vm_has_module(module_id);
+}
+
+func snapshot_current_thread() -> VMThreadSnapshot {
+    return VMThreadSnapshot {
+        thread_id: current_thread_id(),
+        module_id: current_module_id(),
+        function_id: current_function_id(),
+        instruction_pointer: current_ip(),
+    };
+}
+
+func yield_now() -> void {
+    vm_yield();
+}
+
+func abort_now() -> void {
+    vm_abort();
+}
+
+func panic_now(code: i32) -> void {
+    vm_panic(code);
+}
+
+func has_current_module() -> bool {
+    return module_exists(current_module_id());
+}
+
+func current_module_name() -> str {
+    let module_id: ModuleId = current_module_id();
+    if runtime.reflection.has_module(module_id) {
+        return runtime.reflection.module_name(module_id);
+    } else {
+        return "";
+    }
+}
+
+func current_function_name() -> str {
+    let function_id: FunctionId = current_function_id();
+    if runtime.reflection.has_function(function_id) {
+        return runtime.reflection.function_name(function_id);
+    } else {
+        return "";
+    }
+}
+
+func current_function_arity() -> u32 {
+    let function_id: FunctionId = current_function_id();
+    if runtime.reflection.has_function(function_id) {
+        return runtime.reflection.function_arity(function_id);
+    } else {
+        return 0;
+    }
+}
+
+func type_exists(type_id: TypeId) -> bool {
+    return runtime.reflection.has_type(type_id);
+}
+
+func builtin_type_name(type_id: TypeId) -> str {
+    return internal.builtin_types.type_name(type_id);
+}
+
+func builtin_type_size(type_id: TypeId) -> u64 {
+    return internal.builtin_types.type_size(type_id);
+}
+
+func builtin_type_alignment(type_id: TypeId) -> u32 {
+    return internal.builtin_types.type_alignment(type_id);
+}
+
+func builtin_type_is_numeric(type_id: TypeId) -> bool {
+    return internal.builtin_types.is_numeric(type_id);
+}
+
+func builtin_type_is_reference_like(type_id: TypeId) -> bool {
+    return internal.builtin_types.is_reference_like(type_id);
+}
+
+func assert_module_exists(module_id: ModuleId) -> void {
+    if !module_exists(module_id) {
+        runtime.intrinsics.println_str("vm_support: module does not exist");
+        vm_panic(10);
+    }
+}
+
+func assert_function_exists(function_id: FunctionId) -> void {
+    if !runtime.reflection.has_function(function_id) {
+        runtime.intrinsics.println_str("vm_support: function does not exist");
+        vm_panic(11);
+    }
+}
+
+func assert_type_exists(type_id: TypeId) -> void {
+    if !runtime.reflection.has_type(type_id) {
+        runtime.intrinsics.println_str("vm_support: type does not exist");
+        vm_panic(12);
+    }
+}
+
+
+

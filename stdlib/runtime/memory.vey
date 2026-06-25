@@ -1,0 +1,129 @@
+module runtime.memory;
+
+type Address = u64;
+type Size = u64;
+
+struct MemoryRange {
+    base: Address;
+    size: Size;
+}
+
+extern func memory_copy(dst: Address, src: Address, size: Size) -> void;
+extern func memory_move(dst: Address, src: Address, size: Size) -> void;
+extern func memory_fill(dst: Address, byte_value: u32, size: Size) -> void;
+extern func memory_compare(lhs: Address, rhs: Address, size: Size) -> i32;
+
+extern func memory_alloc(size: Size) -> Address;
+extern func memory_alloc_zeroed(size: Size) -> Address;
+extern func memory_realloc(address: Address, new_size: Size) -> Address;
+extern func memory_free(address: Address) -> void;
+
+extern func memory_load_u8(address: Address) -> u8;
+extern func memory_load_u16(address: Address) -> u16;
+extern func memory_load_u32(address: Address) -> u32;
+extern func memory_load_u64(address: Address) -> u64;
+
+extern func memory_store_u8(address: Address, value: u8) -> void;
+extern func memory_store_u16(address: Address, value: u16) -> void;
+extern func memory_store_u32(address: Address, value: u32) -> void;
+extern func memory_store_u64(address: Address, value: u64) -> void;
+
+func range_end(range: MemoryRange) -> Address {
+    return range.base + range.size;
+}
+
+func is_null(address: Address) -> bool {
+    return address == 0;
+}
+
+func is_non_null(address: Address) -> bool {
+    return address != 0;
+}
+
+func make_range(base: Address, size: Size) -> MemoryRange {
+    return MemoryRange { base: base, size: size };
+}
+
+func contains_address(range: MemoryRange, address: Address) -> bool {
+    if address < range.base {
+        return false;
+    } else if address >= range.base + range.size {
+        return false;
+    } else {
+        return true;
+    }
+}
+
+func ranges_overlap(a: MemoryRange, b: MemoryRange) -> bool {
+    if range_end(a) <= b.base {
+        return false;
+    } else if range_end(b) <= a.base {
+        return false;
+    } else {
+        return true;
+    }
+}
+
+func copy(dst: Address, src: Address, size: Size) -> void {
+    memory_copy(dst, src, size);
+}
+
+func move(dst: Address, src: Address, size: Size) -> void {
+    memory_move(dst, src, size);
+}
+
+func fill_zero(dst: Address, size: Size) -> void {
+    memory_fill(dst, 0, size);
+}
+
+func equal_bytes(lhs: Address, rhs: Address, size: Size) -> bool {
+    return memory_compare(lhs, rhs, size) == 0;
+}
+
+func alloc(size: Size) -> Address {
+    return memory_alloc(size);
+}
+
+func alloc_zeroed(size: Size) -> Address {
+    return memory_alloc_zeroed(size);
+}
+
+func realloc(address: Address, new_size: Size) -> Address {
+    return memory_realloc(address, new_size);
+}
+
+func free(address: Address) -> void {
+    memory_free(address);
+}
+
+func load_u8(address: Address) -> u8 {
+    return memory_load_u8(address);
+}
+
+func load_u16(address: Address) -> u16 {
+    return memory_load_u16(address);
+}
+
+func load_u32(address: Address) -> u32 {
+    return memory_load_u32(address);
+}
+
+func load_u64(address: Address) -> u64 {
+    return memory_load_u64(address);
+}
+
+func store_u8(address: Address, value: u8) -> void {
+    memory_store_u8(address, value);
+}
+
+func store_u16(address: Address, value: u16) -> void {
+    memory_store_u16(address, value);
+}
+
+func store_u32(address: Address, value: u32) -> void {
+    memory_store_u32(address, value);
+}
+
+func store_u64(address: Address, value: u64) -> void {
+    memory_store_u64(address, value);
+}

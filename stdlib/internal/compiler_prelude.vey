@@ -1,0 +1,212 @@
+module internal.compiler_prelude;
+
+import core.cmp;
+import runtime.intrinsics;
+import runtime.memory;
+import runtime.reflection;
+
+type Size = u64;
+type Address = u64;
+type TypeId = u32;
+type FunctionId = u32;
+type ModuleId = u32;
+
+const EXIT_SUCCESS: i32 = 0;
+const EXIT_FAILURE: i32 = 1;
+
+struct Span {
+    start: u64;
+    end: u64;
+}
+
+struct SourceLocation {
+    file_id: u32;
+    line: u32;
+    column: u32;
+}
+
+struct SourceRange {
+    begin: SourceLocation;
+    finish: SourceLocation;
+}
+
+struct CompilerVersion {
+    major: u32;
+    minor: u32;
+    patch: u32;
+}
+
+enum BuildMode {
+    Debug,
+    Release,
+    Checked,
+}
+
+enum DiagnosticSeverity {
+    Note,
+    Warning,
+    Error,
+}
+
+struct Diagnostic {
+    severity: DiagnosticSeverity;
+    code: u32;
+    message: str;
+}
+
+func version_major() -> u32 {
+    return 0;
+}
+
+func version_minor() -> u32 {
+    return 1;
+}
+
+func version_patch() -> u32 {
+    return 0;
+}
+
+func compiler_version() -> CompilerVersion {
+    return CompilerVersion {
+        major: version_major(),
+        minor: version_minor(),
+        patch: version_patch(),
+    };
+}
+
+func make_span(start: u64, end: u64) -> Span {
+    return Span { start: start, end: end };
+}
+
+func span_length(span: Span) -> u64 {
+    if span.end < span.start {
+        return 0;
+    } else {
+        return span.end - span.start;
+    }
+}
+
+func make_source_location(file_id: u32, line: u32, column: u32) -> SourceLocation {
+    return SourceLocation {
+        file_id: file_id,
+        line: line,
+        column: column,
+    };
+}
+
+func make_source_range(
+    begin_file_id: u32,
+    begin_line: u32,
+    begin_column: u32,
+    end_file_id: u32,
+    end_line: u32,
+    end_column: u32) -> SourceRange {
+    return SourceRange {
+        begin: SourceLocation {
+            file_id: begin_file_id,
+            line: begin_line,
+            column: begin_column,
+        },
+        finish: SourceLocation {
+            file_id: end_file_id,
+            line: end_line,
+            column: end_column,
+        },
+    };
+}
+
+func diagnostic_is_error(severity: DiagnosticSeverity) -> bool {
+    return severity == DiagnosticSeverity.Error;
+}
+
+func diagnostic_is_warning(severity: DiagnosticSeverity) -> bool {
+    return severity == DiagnosticSeverity.Warning;
+}
+
+func diagnostic_is_note(severity: DiagnosticSeverity) -> bool {
+    return severity == DiagnosticSeverity.Note;
+}
+
+func make_note(code: u32, message: str) -> Diagnostic {
+    return Diagnostic {
+        severity: DiagnosticSeverity.Note,
+        code: code,
+        message: message,
+    };
+}
+
+func make_warning(code: u32, message: str) -> Diagnostic {
+    return Diagnostic {
+        severity: DiagnosticSeverity.Warning,
+        code: code,
+        message: message,
+    };
+}
+
+func make_error(code: u32, message: str) -> Diagnostic {
+    return Diagnostic {
+        severity: DiagnosticSeverity.Error,
+        code: code,
+        message: message,
+    };
+}
+
+func fail(message: str) -> void {
+    runtime.intrinsics.println_str(message);
+    runtime.intrinsics.panic(1);
+}
+
+func assert_true(condition: bool, message: str) -> void {
+    if !condition {
+        fail(message);
+    }
+}
+
+func assert_false(condition: bool, message: str) -> void {
+    if condition {
+        fail(message);
+    }
+}
+
+func unreachable(message: str) -> void {
+    fail(message);
+}
+
+func min_size(a: Size, b: Size) -> Size {
+    return core.cmp.min_u64(a, b);
+}
+
+func max_size(a: Size, b: Size) -> Size {
+    return core.cmp.max_u64(a, b);
+}
+
+func clamp_size(value: Size, low: Size, high: Size) -> Size {
+    return core.cmp.clamp_u64(value, low, high);
+}
+
+func type_name_or_panic(type_id: TypeId) -> str {
+    if !runtime.reflection.has_type(type_id) {
+        fail("invalid type id");
+        return "";
+    } else {
+        return runtime.reflection.type_name(type_id);
+    }
+}
+
+func function_name_or_panic(function_id: FunctionId) -> str {
+    if !runtime.reflection.has_function(function_id) {
+        fail("invalid function id");
+        return "";
+    } else {
+        return runtime.reflection.function_name(function_id);
+    }
+}
+
+func module_name_or_panic(module_id: ModuleId) -> str {
+    if !runtime.reflection.has_module(module_id) {
+        fail("invalid module id");
+        return "";
+    } else {
+        return runtime.reflection.module_name(module_id);
+    }
+}

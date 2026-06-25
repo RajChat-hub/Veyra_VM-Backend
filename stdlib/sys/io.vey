@@ -1,0 +1,82 @@
+module sys.io;
+
+extern func veyra_io_print(value: str);
+extern func veyra_io_println(value: str);
+extern func veyra_io_eprint(value: str);
+extern func veyra_io_eprintln(value: str);
+
+extern func veyra_io_read_line() -> str;
+extern func veyra_io_flush() -> bool;
+
+extern func veyra_io_write_file_text(path: str, content: str) -> bool;
+extern func veyra_io_append_file_text(path: str, content: str) -> bool;
+extern func veyra_io_read_file_text(path: str) -> str;
+
+struct IoWriteResult {
+    ok: bool;
+    bytes_written: u64;
+}
+
+struct IoReadResult {
+    ok: bool;
+    text: str;
+}
+
+func print(value: str) {
+    veyra_io_print(value);
+}
+
+func println(value: str) {
+    veyra_io_println(value);
+}
+
+func eprint(value: str) {
+    veyra_io_eprint(value);
+}
+
+func eprintln(value: str) {
+    veyra_io_eprintln(value);
+}
+
+func read_line() -> str {
+    return veyra_io_read_line();
+}
+
+func flush() -> bool {
+    return veyra_io_flush();
+}
+
+func write_file_text(path: str, content: str) -> bool {
+    return veyra_io_write_file_text(path, content);
+}
+
+func append_file_text(path: str, content: str) -> bool {
+    return veyra_io_append_file_text(path, content);
+}
+
+func read_file_text(path: str) -> str {
+    return veyra_io_read_file_text(path);
+}
+
+func write_file_text_result(path: str, content: str) -> IoWriteResult {
+    let ok: bool = veyra_io_write_file_text(path, content);
+    if ok {
+        return IoWriteResult { ok: true, bytes_written: sizeof(str) as u64 };
+    } else {
+        return IoWriteResult { ok: false, bytes_written: 0 };
+    }
+}
+
+func append_file_text_result(path: str, content: str) -> IoWriteResult {
+    let ok: bool = veyra_io_append_file_text(path, content);
+    if ok {
+        return IoWriteResult { ok: true, bytes_written: sizeof(str) as u64 };
+    } else {
+        return IoWriteResult { ok: false, bytes_written: 0 };
+    }
+}
+
+func read_file_text_result(path: str) -> IoReadResult {
+    let text: str = veyra_io_read_file_text(path);
+    return IoReadResult { ok: true, text: text };
+}

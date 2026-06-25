@@ -1,0 +1,109 @@
+module core.math;
+
+const PI_F64: f64 = 3.141592653589793;
+const TAU_F64: f64 = 6.283185307179586;
+const HALF_PI_F64: f64 = 1.5707963267948966;
+const E_F64: f64 = 2.718281828459045;
+
+extern func veyra_sqrt_f64(value: f64) -> f64;
+extern func veyra_sin_f64(value: f64) -> f64;
+extern func veyra_cos_f64(value: f64) -> f64;
+extern func veyra_tan_f64(value: f64) -> f64;
+extern func veyra_abs_i64(value: i64) -> i64;
+extern func veyra_abs_f64(value: f64) -> f64;
+
+func abs_i32(value: i32) -> i32 {
+    if value < 0 {
+        return 0 - value;
+    } else {
+        return value;
+    }
+}
+
+func abs_i64(value: i64) -> i64 {
+    return veyra_abs_i64(value);
+}
+
+func abs_f64(value: f64) -> f64 {
+    return veyra_abs_f64(value);
+}
+
+func max_f64(a: f64, b: f64) -> f64 {
+    if a > b {
+        return a;
+    } else {
+        return b;
+    }
+}
+
+func min_f64(a: f64, b: f64) -> f64 {
+    if a < b {
+        return a;
+    } else {
+        return b;
+    }
+}
+
+func clamp_f64(value: f64, low: f64, high: f64) -> f64 {
+    if value < low {
+        return low;
+    } else {
+        if value > high {
+            return high;
+        } else {
+            return value;
+        }
+    }
+}
+
+func square_i32(value: i32) -> i32 {
+    return value * value;
+}
+
+func square_i64(value: i64) -> i64 {
+    return value * value;
+}
+
+func square_f64(value: f64) -> f64 {
+    return value * value;
+}
+
+func cube_i32(value: i32) -> i32 {
+    return value * value * value;
+}
+
+func cube_i64(value: i64) -> i64 {
+    return value * value * value;
+}
+
+func cube_f64(value: f64) -> f64 {
+    return value * value * value;
+}
+
+func sqrt_f64(value: f64) -> f64 {
+    return veyra_sqrt_f64(value);
+}
+
+func sin_f64(value: f64) -> f64 {
+    return veyra_sin_f64(value);
+}
+
+func cos_f64(value: f64) -> f64 {
+    return veyra_cos_f64(value);
+}
+
+func tan_f64(value: f64) -> f64 {
+    return veyra_tan_f64(value);
+}
+
+func deg_to_rad_f64(value: f64) -> f64 {
+    return value * PI_F64 / 180.0;
+}
+
+func rad_to_deg_f64(value: f64) -> f64 {
+    return value * 180.0 / PI_F64;
+}
+
+func lerp_f64(a: f64, b: f64, t: f64) -> f64 {
+    return a + (b - a) * t;
+}

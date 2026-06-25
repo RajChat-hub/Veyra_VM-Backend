@@ -1,0 +1,182 @@
+//===--- TokenKinds.def - Veyra Token Kind Definitions --------------------===//
+//
+// This file is part of the SalesAutoMate(TM) Veyra project
+//
+// Copyright (C) 2025-2026 SalesAutoMate(TM) / Rajdeep Chatterjee
+// Authors: Rajdeep Chatterjee, ChatGPT
+//
+//===----------------------------------------------------------------------===//
+//
+// Central token kind definitions for the Veyra compiler lexer and parser.
+// This file is intended to be included multiple times with different macro
+// definitions in order to generate token enums, token spelling tables,
+// keyword classifiers, and token category helpers.
+//
+// Expected macro forms:
+//
+//   VEYRA_TOKEN(KIND, SPELLING)
+//   VEYRA_KEYWORD_TOKEN(KIND, SPELLING)
+//   VEYRA_PUNCTUATOR_TOKEN(KIND, SPELLING)
+//   VEYRA_OPERATOR_TOKEN(KIND, SPELLING)
+//   VEYRA_LITERAL_TOKEN(KIND, SPELLING)
+//
+// Callers may define one or more of these before including this file.
+//
+//===----------------------------------------------------------------------===//
+
+#ifndef VEYRA_TOKEN
+#  define VEYRA_TOKEN(KIND, SPELLING)
+#endif
+
+#ifndef VEYRA_KEYWORD_TOKEN
+#  define VEYRA_KEYWORD_TOKEN(KIND, SPELLING) VEYRA_TOKEN(KIND, SPELLING)
+#endif
+
+#ifndef VEYRA_PUNCTUATOR_TOKEN
+#  define VEYRA_PUNCTUATOR_TOKEN(KIND, SPELLING) VEYRA_TOKEN(KIND, SPELLING)
+#endif
+
+#ifndef VEYRA_OPERATOR_TOKEN
+#  define VEYRA_OPERATOR_TOKEN(KIND, SPELLING) VEYRA_TOKEN(KIND, SPELLING)
+#endif
+
+#ifndef VEYRA_LITERAL_TOKEN
+#  define VEYRA_LITERAL_TOKEN(KIND, SPELLING) VEYRA_TOKEN(KIND, SPELLING)
+#endif
+
+//---------------------------------------------------------------------------//
+// Special / control tokens
+//---------------------------------------------------------------------------//
+
+VEYRA_TOKEN(Unknown,                "<unknown>")
+VEYRA_TOKEN(EndOfFile,              "<eof>")
+VEYRA_TOKEN(Error,                  "<error>")
+
+//---------------------------------------------------------------------------//
+// Generic lexical classes
+//---------------------------------------------------------------------------//
+
+VEYRA_TOKEN(Identifier,             "<identifier>")
+VEYRA_LITERAL_TOKEN(IntegerLiteral, "<integer_literal>")
+VEYRA_LITERAL_TOKEN(FloatLiteral,   "<float_literal>")
+VEYRA_LITERAL_TOKEN(StringLiteral,  "<string_literal>")
+
+// Future literal categories
+VEYRA_LITERAL_TOKEN(CharacterLiteral, "<char_literal>")
+
+//---------------------------------------------------------------------------//
+// Keywords - locked for Veyra v0.1
+//---------------------------------------------------------------------------//
+
+VEYRA_KEYWORD_TOKEN(KwModule,       "module")
+VEYRA_KEYWORD_TOKEN(KwImport,       "import")
+VEYRA_KEYWORD_TOKEN(KwExtern,       "extern")
+VEYRA_KEYWORD_TOKEN(KwType,         "type")
+VEYRA_KEYWORD_TOKEN(KwConst,        "const")
+VEYRA_KEYWORD_TOKEN(KwLet,          "let")
+VEYRA_KEYWORD_TOKEN(KwVar,          "var")
+VEYRA_KEYWORD_TOKEN(KwFunc,         "func")
+VEYRA_KEYWORD_TOKEN(KwStruct,       "struct")
+VEYRA_KEYWORD_TOKEN(KwEnum,         "enum")
+VEYRA_KEYWORD_TOKEN(KwIf,           "if")
+VEYRA_KEYWORD_TOKEN(KwElse,         "else")
+VEYRA_KEYWORD_TOKEN(KwWhile,        "while")
+VEYRA_KEYWORD_TOKEN(KwFor,          "for")
+VEYRA_KEYWORD_TOKEN(KwIn,           "in")
+VEYRA_KEYWORD_TOKEN(KwReturn,       "return")
+VEYRA_KEYWORD_TOKEN(KwBreak,        "break")
+VEYRA_KEYWORD_TOKEN(KwContinue,     "continue")
+VEYRA_KEYWORD_TOKEN(KwTrue,         "true")
+VEYRA_KEYWORD_TOKEN(KwFalse,        "false")
+VEYRA_KEYWORD_TOKEN(KwAs,           "as")
+VEYRA_KEYWORD_TOKEN(KwSizeof,       "sizeof")
+VEYRA_KEYWORD_TOKEN(KwVoid,         "void")
+VEYRA_KEYWORD_TOKEN(KwBool,         "bool")
+VEYRA_KEYWORD_TOKEN(KwI8,           "i8")
+VEYRA_KEYWORD_TOKEN(KwI16,          "i16")
+VEYRA_KEYWORD_TOKEN(KwI32,          "i32")
+VEYRA_KEYWORD_TOKEN(KwI64,          "i64")
+VEYRA_KEYWORD_TOKEN(KwU8,           "u8")
+VEYRA_KEYWORD_TOKEN(KwU16,          "u16")
+VEYRA_KEYWORD_TOKEN(KwU32,          "u32")
+VEYRA_KEYWORD_TOKEN(KwU64,          "u64")
+VEYRA_KEYWORD_TOKEN(KwF32,          "f32")
+VEYRA_KEYWORD_TOKEN(KwF64,          "f64")
+VEYRA_KEYWORD_TOKEN(KwStr,          "str")
+
+//---------------------------------------------------------------------------//
+// Reserved-for-future keywords
+// These are lexed as dedicated keyword tokens so future grammar expansion
+// stays stable and diagnostics can mention reserved words precisely.
+//---------------------------------------------------------------------------//
+
+VEYRA_KEYWORD_TOKEN(KwMatch,        "match")
+VEYRA_KEYWORD_TOKEN(KwDefer,        "defer")
+VEYRA_KEYWORD_TOKEN(KwTrait,        "trait")
+VEYRA_KEYWORD_TOKEN(KwImpl,         "impl")
+VEYRA_KEYWORD_TOKEN(KwUnsafe,       "unsafe")
+VEYRA_KEYWORD_TOKEN(KwPub,          "pub")
+VEYRA_KEYWORD_TOKEN(KwMut,          "mut")
+VEYRA_KEYWORD_TOKEN(KwRef,          "ref")
+VEYRA_KEYWORD_TOKEN(KwNull,         "null")
+
+//---------------------------------------------------------------------------//
+// Delimiters / punctuators
+//---------------------------------------------------------------------------//
+
+VEYRA_PUNCTUATOR_TOKEN(LParen,      "(")
+VEYRA_PUNCTUATOR_TOKEN(RParen,      ")")
+VEYRA_PUNCTUATOR_TOKEN(LBrace,      "{")
+VEYRA_PUNCTUATOR_TOKEN(RBrace,      "}")
+VEYRA_PUNCTUATOR_TOKEN(LBracket,    "[")
+VEYRA_PUNCTUATOR_TOKEN(RBracket,    "]")
+VEYRA_PUNCTUATOR_TOKEN(Comma,       ",")
+VEYRA_PUNCTUATOR_TOKEN(Semicolon,   ";")
+VEYRA_PUNCTUATOR_TOKEN(Colon,       ":")
+VEYRA_PUNCTUATOR_TOKEN(Dot,         ".")
+
+//---------------------------------------------------------------------------//
+// Operators - locked for Veyra v0.1
+//---------------------------------------------------------------------------//
+
+VEYRA_OPERATOR_TOKEN(Equal,         "=")
+VEYRA_OPERATOR_TOKEN(Plus,          "+")
+VEYRA_OPERATOR_TOKEN(Minus,         "-")
+VEYRA_OPERATOR_TOKEN(Star,          "*")
+VEYRA_OPERATOR_TOKEN(Slash,         "/")
+VEYRA_OPERATOR_TOKEN(Percent,       "%")
+VEYRA_OPERATOR_TOKEN(Exclaim,       "!")
+VEYRA_OPERATOR_TOKEN(Amp,           "&")
+
+VEYRA_OPERATOR_TOKEN(Arrow,         "->")
+
+VEYRA_OPERATOR_TOKEN(EqualEqual,    "==")
+VEYRA_OPERATOR_TOKEN(ExclaimEqual,  "!=")
+VEYRA_OPERATOR_TOKEN(Less,          "<")
+VEYRA_OPERATOR_TOKEN(LessEqual,     "<=")
+VEYRA_OPERATOR_TOKEN(Greater,       ">")
+VEYRA_OPERATOR_TOKEN(GreaterEqual,  ">=")
+VEYRA_OPERATOR_TOKEN(AmpAmp,        "&&")
+VEYRA_OPERATOR_TOKEN(PipePipe,      "||")
+
+//---------------------------------------------------------------------------//
+// Future operators - reserved for later language versions
+//---------------------------------------------------------------------------//
+
+VEYRA_OPERATOR_TOKEN(PlusEqual,     "+=")
+VEYRA_OPERATOR_TOKEN(MinusEqual,    "-=")
+VEYRA_OPERATOR_TOKEN(StarEqual,     "*=")
+VEYRA_OPERATOR_TOKEN(SlashEqual,    "/=")
+VEYRA_OPERATOR_TOKEN(PercentEqual,  "%=")
+VEYRA_OPERATOR_TOKEN(ColonColon,    "::")
+VEYRA_OPERATOR_TOKEN(FatArrow,      "=>")
+
+//---------------------------------------------------------------------------//
+// Cleanup
+//---------------------------------------------------------------------------//
+
+#undef VEYRA_LITERAL_TOKEN
+#undef VEYRA_OPERATOR_TOKEN
+#undef VEYRA_PUNCTUATOR_TOKEN
+#undef VEYRA_KEYWORD_TOKEN
+#undef VEYRA_TOKEN

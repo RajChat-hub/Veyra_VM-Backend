@@ -1,0 +1,99 @@
+module collections.map;
+
+extern func veyra_map_str_i32_new() -> i64;
+extern func veyra_map_str_i32_free(handle: i64);
+extern func veyra_map_str_i32_len(handle: i64) -> u64;
+extern func veyra_map_str_i32_contains(handle: i64, key: str) -> bool;
+extern func veyra_map_str_i32_insert(handle: i64, key: str, value: i32) -> bool;
+extern func veyra_map_str_i32_get(handle: i64, key: str) -> i32;
+extern func veyra_map_str_i32_remove(handle: i64, key: str) -> bool;
+extern func veyra_map_str_i32_clear(handle: i64);
+
+extern func veyra_map_str_str_new() -> i64;
+extern func veyra_map_str_str_free(handle: i64);
+extern func veyra_map_str_str_len(handle: i64) -> u64;
+extern func veyra_map_str_str_contains(handle: i64, key: str) -> bool;
+extern func veyra_map_str_str_insert(handle: i64, key: str, value: str) -> bool;
+extern func veyra_map_str_str_get(handle: i64, key: str) -> str;
+extern func veyra_map_str_str_remove(handle: i64, key: str) -> bool;
+extern func veyra_map_str_str_clear(handle: i64);
+
+struct StrI32Map {
+    handle: i64;
+}
+
+struct StrStrMap {
+    handle: i64;
+}
+
+func str_i32_map_new() -> StrI32Map {
+    return StrI32Map { handle: veyra_map_str_i32_new() };
+}
+
+func str_i32_map_free(map: StrI32Map) {
+    veyra_map_str_i32_free(map.handle);
+}
+
+func str_i32_map_len(map: StrI32Map) -> u64 {
+    return veyra_map_str_i32_len(map.handle);
+}
+
+func str_i32_map_is_empty(map: StrI32Map) -> bool {
+    return str_i32_map_len(map) == 0;
+}
+
+func str_i32_map_contains(map: StrI32Map, key: str) -> bool {
+    return veyra_map_str_i32_contains(map.handle, key);
+}
+
+func str_i32_map_insert(map: StrI32Map, key: str, value: i32) -> bool {
+    return veyra_map_str_i32_insert(map.handle, key, value);
+}
+
+func str_i32_map_get(map: StrI32Map, key: str) -> i32 {
+    return veyra_map_str_i32_get(map.handle, key);
+}
+
+func str_i32_map_remove(map: StrI32Map, key: str) -> bool {
+    return veyra_map_str_i32_remove(map.handle, key);
+}
+
+func str_i32_map_clear(map: StrI32Map) {
+    veyra_map_str_i32_clear(map.handle);
+}
+
+func str_str_map_new() -> StrStrMap {
+    return StrStrMap { handle: veyra_map_str_str_new() };
+}
+
+func str_str_map_free(map: StrStrMap) {
+    veyra_map_str_str_free(map.handle);
+}
+
+func str_str_map_len(map: StrStrMap) -> u64 {
+    return veyra_map_str_str_len(map.handle);
+}
+
+func str_str_map_is_empty(map: StrStrMap) -> bool {
+    return str_str_map_len(map) == 0;
+}
+
+func str_str_map_contains(map: StrStrMap, key: str) -> bool {
+    return veyra_map_str_str_contains(map.handle, key);
+}
+
+func str_str_map_insert(map: StrStrMap, key: str, value: str) -> bool {
+    return veyra_map_str_str_insert(map.handle, key, value);
+}
+
+func str_str_map_get(map: StrStrMap, key: str) -> str {
+    return veyra_map_str_str_get(map.handle, key);
+}
+
+func str_str_map_remove(map: StrStrMap, key: str) -> bool {
+    return veyra_map_str_str_remove(map.handle, key);
+}
+
+func str_str_map_clear(map: StrStrMap) {
+    veyra_map_str_str_clear(map.handle);
+}

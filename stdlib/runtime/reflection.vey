@@ -1,0 +1,86 @@
+module runtime.reflection;
+
+type TypeId = u32;
+type FunctionId = u32;
+type ModuleId = u32;
+
+struct TypeInfo {
+    id: TypeId;
+    size: u64;
+    alignment: u32;
+    name: str;
+}
+
+struct FunctionInfo {
+    id: FunctionId;
+    module_id: ModuleId;
+    arity: u32;
+    name: str;
+}
+
+struct ModuleInfo {
+    id: ModuleId;
+    name: str;
+}
+
+extern func type_name(type_id: TypeId) -> str;
+extern func type_size(type_id: TypeId) -> u64;
+extern func type_alignment(type_id: TypeId) -> u32;
+extern func type_exists(type_id: TypeId) -> bool;
+
+extern func function_name(function_id: FunctionId) -> str;
+extern func function_arity(function_id: FunctionId) -> u32;
+extern func function_module_id(function_id: FunctionId) -> ModuleId;
+extern func function_exists(function_id: FunctionId) -> bool;
+
+extern func module_name(module_id: ModuleId) -> str;
+extern func module_exists(module_id: ModuleId) -> bool;
+
+func get_type_info(type_id: TypeId) -> TypeInfo {
+    return TypeInfo {
+        id: type_id,
+        size: type_size(type_id),
+        alignment: type_alignment(type_id),
+        name: type_name(type_id),
+    };
+}
+
+func get_function_info(function_id: FunctionId) -> FunctionInfo {
+    return FunctionInfo {
+        id: function_id,
+        module_id: function_module_id(function_id),
+        arity: function_arity(function_id),
+        name: function_name(function_id),
+    };
+}
+
+func get_module_info(module_id: ModuleId) -> ModuleInfo {
+    return ModuleInfo {
+        id: module_id,
+        name: module_name(module_id),
+    };
+}
+
+func has_type(type_id: TypeId) -> bool {
+    return type_exists(type_id);
+}
+
+func has_function(function_id: FunctionId) -> bool {
+    return function_exists(function_id);
+}
+
+func has_module(module_id: ModuleId) -> bool {
+    return module_exists(module_id);
+}
+
+func same_type(lhs: TypeId, rhs: TypeId) -> bool {
+    return lhs == rhs;
+}
+
+func same_function(lhs: FunctionId, rhs: FunctionId) -> bool {
+    return lhs == rhs;
+}
+
+func same_module(lhs: ModuleId, rhs: ModuleId) -> bool {
+    return lhs == rhs;
+}
