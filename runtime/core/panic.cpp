@@ -29,6 +29,10 @@
 #include <cstring>
 #include <string>
 
+#ifndef SIGTRAP
+#define SIGTRAP SIGABRT
+#endif
+
 namespace {
 
 using HandlerFn = veyra_rt_panic_handler_fn;

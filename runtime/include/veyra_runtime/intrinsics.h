@@ -3,6 +3,7 @@
 
 /* Copyright (C) Rajdeep Chatterjee / SalesAutoMate(TM), 2025-2026 */
 
+#include "veyra_runtime/api.h"
 #include "veyra_runtime/value.h"
 
 #include <stddef.h>

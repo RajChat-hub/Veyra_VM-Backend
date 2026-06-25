@@ -3,18 +3,9 @@
 
 /* Copyright (C) Rajdeep Chatterjee / SalesAutoMate(TM), 2025-2026 */
 
+#include "veyra_runtime/api.h"
+
 #include <stdint.h>
-
-#ifndef VEYRA_RUNTIME_API
-#  if defined(_WIN32) && defined(VEYRA_RUNTIME_BUILD_SHARED)
-#    define VEYRA_RUNTIME_API __declspec(dllexport)
-#  elif defined(_WIN32) && defined(VEYRA_RUNTIME_USE_SHARED)
-#    define VEYRA_RUNTIME_API __declspec(dllimport)
-#  else
-#    define VEYRA_RUNTIME_API
-#  endif
-#endif
-
 
 
 #ifdef __cplusplus

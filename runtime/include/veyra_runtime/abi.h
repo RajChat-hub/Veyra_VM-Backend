@@ -1,31 +1,9 @@
 #ifndef VEYRA_RUNTIME_ABI_H
 #define VEYRA_RUNTIME_ABI_H
 
-#ifndef VEYRA_RUNTIME_API
-#  if defined(_WIN32) || defined(__CYGWIN__)
-#    ifdef VEYRA_RUNTIME_BUILD_DLL
-#      define VEYRA_RUNTIME_API __declspec(dllexport)
-#    elif defined(VEYRA_RUNTIME_USE_DLL)
-#      define VEYRA_RUNTIME_API __declspec(dllimport)
-#    else
-#      define VEYRA_RUNTIME_API
-#    endif
-#  else
-#    define VEYRA_RUNTIME_API __attribute__((visibility("default")))
-#  endif
-#endif
-
-#ifndef VEYRA_RUNTIME_LOCAL
-#  if defined(_WIN32) || defined(__CYGWIN__)
-#    define VEYRA_RUNTIME_LOCAL
-#  else
-#    define VEYRA_RUNTIME_LOCAL __attribute__((visibility("hidden")))
-#  endif
-#endif
-
-
 /* Copyright (C) Rajdeep Chatterjee / SalesAutoMate(TM), 2025-2026 */
 
+#include "veyra_runtime/api.h"
 #include "veyra_runtime/value.h"
 
 #include <stddef.h>

@@ -3,6 +3,7 @@
 
 /* Copyright (C) Rajdeep Chatterjee / SalesAutoMate(TM), 2025-2026 */
 
+#include "veyra_runtime/api.h"
 #include "veyra_runtime/alloc.h"
 #include "veyra_runtime/heap.h"
 #include "veyra_runtime/panic.h"
@@ -29,32 +30,6 @@ extern "C" {
 #define VEYRA_RUNTIME_VERSION_STRING "0.1.0"
 #define VEYRA_RUNTIME_NAME "Veyra Runtime"
 #define VEYRA_RUNTIME_SHORT_NAME "veyra_runtime"
-
-/* ========================================================================= */
-/* Build visibility                                                          */
-/* ========================================================================= */
-
-#if defined(_WIN32) || defined(__CYGWIN__)
-#  if defined(VEYRA_RUNTIME_BUILD_SHARED)
-#    if defined(VEYRA_RUNTIME_BUILDING_LIBRARY)
-#      define VEYRA_RUNTIME_API __declspec(dllexport)
-#    else
-#      define VEYRA_RUNTIME_API __declspec(dllimport)
-#    endif
-#  else
-#    define VEYRA_RUNTIME_API
-#  endif
-#else
-#  if defined(__GNUC__) || defined(__clang__)
-#    if !defined(VEYRA_RUNTIME_API)
-#      define VEYRA_RUNTIME_API __attribute__((visibility("default")))
-#    endif
-#  else
-#    if !defined(VEYRA_RUNTIME_API)
-#      define VEYRA_RUNTIME_API
-#    endif
-#  endif
-#endif
 
 /* ========================================================================= */
 /* Opaque handles                                                            */

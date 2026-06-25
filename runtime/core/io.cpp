@@ -103,7 +103,7 @@ void flush_stderr() {
   }
 
   char *buffer = static_cast<char *>(
-      veyra_rt_alloc(static_cast<std::uint64_t>(size + 1)));
+      veyra_alloc(nullptr, static_cast<std::size_t>(size + 1), alignof(char)));
 
   if (!buffer) {
     std::fclose(f);
@@ -157,7 +157,7 @@ void flush_stderr() {
   }
 
   char *out = static_cast<char *>(
-      veyra_rt_alloc(buffer.size() + 1));
+      veyra_alloc(nullptr, buffer.size() + 1, alignof(char)));
 
   if (!out) return nullptr;
 
