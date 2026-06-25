@@ -4,6 +4,7 @@
 /* Copyright (C) Rajdeep Chatterjee / SalesAutoMate(TM), 2025-2026 */
 
 #include "veyravm/VMFrame.h"
+#include "veyravm/VMConfig.h"
 #include "veyravm/VMValue.h"
 
 #include <cstddef>
@@ -20,23 +21,6 @@ enum class VMStackStatus : std::uint8_t {
     Overflow,
     Underflow,
     OutOfMemory
-};
-
-struct VMStackConfig {
-    std::size_t initial_value_capacity;
-    std::size_t max_value_capacity;
-    std::size_t initial_frame_capacity;
-    std::size_t max_frame_capacity;
-    bool zero_initialize_values;
-    bool zero_initialize_frames;
-
-    VMStackConfig() noexcept
-        : initial_value_capacity(1024u),
-          max_value_capacity(1024u * 1024u),
-          initial_frame_capacity(128u),
-          max_frame_capacity(64u * 1024u),
-          zero_initialize_values(false),
-          zero_initialize_frames(false) {}
 };
 
 struct VMStackStats {
@@ -135,8 +119,8 @@ private:
 };
 
 constexpr bool isValid(const VMStackConfig& config) noexcept {
-    return config.initial_value_capacity <= config.max_value_capacity &&
-           config.initial_frame_capacity <= config.max_frame_capacity;
+    return config.initial_value_stack_slots <= config.max_value_stack_slots &&
+           config.initial_call_frames <= config.max_call_frames;
 }
 
 const char* toString(VMStackStatus status) noexcept;

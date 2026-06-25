@@ -10,11 +10,11 @@ VMStack::VMStack() noexcept
       stats_(),
       values_(),
       frames_() {
-    if (config_.initial_value_capacity > 0u) {
-        values_.reserve(config_.initial_value_capacity);
+    if (config_.initial_value_stack_slots > 0u) {
+        values_.reserve(config_.initial_value_stack_slots);
     }
-    if (config_.initial_frame_capacity > 0u) {
-        frames_.reserve(config_.initial_frame_capacity);
+    if (config_.initial_call_frames > 0u) {
+        frames_.reserve(config_.initial_call_frames);
     }
     refreshStats();
 }
@@ -24,11 +24,11 @@ VMStack::VMStack(VMStackConfig config) noexcept
       stats_(),
       values_(),
       frames_() {
-    if (config_.initial_value_capacity > 0u) {
-        values_.reserve(config_.initial_value_capacity);
+    if (config_.initial_value_stack_slots > 0u) {
+        values_.reserve(config_.initial_value_stack_slots);
     }
-    if (config_.initial_frame_capacity > 0u) {
-        frames_.reserve(config_.initial_frame_capacity);
+    if (config_.initial_call_frames > 0u) {
+        frames_.reserve(config_.initial_call_frames);
     }
     refreshStats();
 }
@@ -51,8 +51,8 @@ void VMStack::resetStats() noexcept {
 }
 
 VMStackStatus VMStack::reserveValues(std::size_t capacity) {
-    if (capacity > config_.max_value_capacity) {
-        return makeCapacityError(capacity, config_.max_value_capacity);
+    if (capacity > config_.max_value_stack_slots) {
+        return makeCapacityError(capacity, config_.max_value_stack_slots);
     }
 
     try {
@@ -66,8 +66,8 @@ VMStackStatus VMStack::reserveValues(std::size_t capacity) {
 }
 
 VMStackStatus VMStack::reserveFrames(std::size_t capacity) {
-    if (capacity > config_.max_frame_capacity) {
-        return makeCapacityError(capacity, config_.max_frame_capacity);
+    if (capacity > config_.max_call_frames) {
+        return makeCapacityError(capacity, config_.max_call_frames);
     }
 
     try {
@@ -81,7 +81,7 @@ VMStackStatus VMStack::reserveFrames(std::size_t capacity) {
 }
 
 VMStackStatus VMStack::pushValue(const VMValue& value) {
-    if (values_.size() >= config_.max_value_capacity) {
+    if (values_.size() >= config_.max_value_stack_slots) {
         return VMStackStatus::Overflow;
     }
 
@@ -97,7 +97,7 @@ VMStackStatus VMStack::pushValue(const VMValue& value) {
 }
 
 VMStackStatus VMStack::pushValue(VMValue&& value) {
-    if (values_.size() >= config_.max_value_capacity) {
+    if (values_.size() >= config_.max_value_stack_slots) {
         return VMStackStatus::Overflow;
     }
 
@@ -196,7 +196,7 @@ bool VMStack::valuesEmpty() const noexcept {
 }
 
 VMStackStatus VMStack::pushFrame(const VMFrame& frame) {
-    if (frames_.size() >= config_.max_frame_capacity) {
+    if (frames_.size() >= config_.max_call_frames) {
         return VMStackStatus::Overflow;
     }
 
@@ -213,7 +213,7 @@ VMStackStatus VMStack::pushFrame(const VMFrame& frame) {
 }
 
 VMStackStatus VMStack::pushFrame(VMFrame&& frame) {
-    if (frames_.size() >= config_.max_frame_capacity) {
+    if (frames_.size() >= config_.max_call_frames) {
         return VMStackStatus::Overflow;
     }
 
@@ -345,11 +345,11 @@ bool VMStack::isWellFormed() const noexcept {
         return false;
     }
 
-    if (values_.size() > config_.max_value_capacity) {
+    if (values_.size() > config_.max_value_stack_slots) {
         return false;
     }
 
-    if (frames_.size() > config_.max_frame_capacity) {
+    if (frames_.size() > config_.max_call_frames) {
         return false;
     }
 
