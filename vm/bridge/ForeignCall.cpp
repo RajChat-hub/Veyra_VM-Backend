@@ -253,7 +253,7 @@ static VMValue makeVMValueFromRuntimeValue(
 static bool isForeignFunctionCompatibleWithArguments(
     const interop::ForeignFunction& foreign_function,
     const std::vector<VMValue>& arguments) noexcept {
-    if (foreign_function.param_type_indices.size() != arguments.size()) {
+    if (foreign_function.getParameterCount() != arguments.size()) {
         return false;
     }
 
@@ -382,8 +382,8 @@ ForeignCallResult vmInvokeForeignFunction(
     return invokeThroughNativeBridge(
         context,
         thread,
-        foreign_function.module_name,
-        foreign_function.symbol_name,
+        foreign_function.getModuleName(),
+        foreign_function.getName(),
         arguments);
 }
 
