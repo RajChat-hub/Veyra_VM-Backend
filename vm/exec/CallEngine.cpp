@@ -118,7 +118,7 @@ static VMFrame makeChildFrame(
     frame.argument_count = argument_count;
     frame.native_target = 0u;
     frame.extern_handle = 0u;
-    frame.function_name = function.name;
+    frame.function_name = function.getName();
     frame.module_name = module_image.getName();
     return frame;
 }
@@ -126,7 +126,7 @@ static VMFrame makeChildFrame(
 static bool valueMatchesTypeKind(
     const VMValue& value,
     const vvm::VVMType& type) noexcept {
-    switch (type.kind) {
+    switch (type.getKind()) {
         case vvm::VVMTypeKind::Void:
             return value.getKind() == VMValueKind::Void;
 
@@ -158,10 +158,9 @@ static bool valueMatchesTypeKind(
 
         case vvm::VVMTypeKind::Pointer:
         case vvm::VVMTypeKind::Array:
-        case vvm::VVMTypeKind::Slice:
         case vvm::VVMTypeKind::Struct:
         case vvm::VVMTypeKind::Enum:
-        case vvm::VVMTypeKind::String:
+        case vvm::VVMTypeKind::Str:
             return value.isReferenceLike();
 
         case vvm::VVMTypeKind::Function:
@@ -182,21 +181,14 @@ static bool validateArgumentsAgainstFunctionType(
     }
 
     const auto& types = module_image.module().types();
-    if (function.type_index >= types.size()) {
-        return false;
-    }
+    const auto& parameters = function.parameters();
 
-    const auto& signature = types[function.type_index];
-    if (signature.kind != vvm::VVMTypeKind::Function) {
-        return false;
-    }
-
-    if (signature.param_type_indices.size() != arguments.size()) {
+    if (parameters.size() != arguments.size()) {
         return false;
     }
 
     for (std::size_t i = 0; i < arguments.size(); ++i) {
-        const std::uint32_t type_index = signature.param_type_indices[i];
+        const std::uint32_t type_index = parameters[i].type_index;
         if (type_index >= types.size()) {
             return false;
         }
@@ -273,7 +265,6 @@ static CallEngineResult invokeBytecodeFunction(
     thread.setCurrentFunctionIndex(function_index);
     thread.setInstructionPointer(0u);
     thread.noteCall();
-    context.pushCallFrame();
 
     CallEngineResult result;
     result.status = CallEngineStatus::Ok;
@@ -301,7 +292,7 @@ static CallEngineResult invokeImportedFunction(
             "Import index is out of range.");
     }
 
-    const auto& import_entry = imports[import_index];
+    const auto& import_entry = *imports.get(import_index);
 
     const ModuleLoader* loader = context.getModuleLoader();
     if (loader != nullptr) {
@@ -310,13 +301,13 @@ static CallEngineResult invokeImportedFunction(
 
         if (imported_module != nullptr && imported_module->hasModule()) {
             const auto& exports = imported_module->module().exports();
-            for (const auto& export_entry : exports) {
-                if (export_entry.name == import_entry.symbol_name) {
+            for (const auto& export_entry : exports.entries()) {
+                if (export_entry.symbol_name == import_entry.symbol_name) {
                     return invokeBytecodeFunction(
                         context,
                         thread,
                         *imported_module,
-                        export_entry.function_index,
+                        export_entry.target_index,
                         arguments);
                 }
             }
@@ -386,8 +377,6 @@ static CallEngineResult returnFromCurrentFrame(
     if (return_value != nullptr) {
         stack->pushValue(*return_value);
     }
-
-    context.popCallFrame();
 
     VMFrame* parent_frame =
         parent_frame_index != VMFrame::kInvalidIndex
