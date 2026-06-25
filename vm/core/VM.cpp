@@ -5,6 +5,20 @@
 namespace veyra {
 namespace vm {
 
+namespace {
+
+ModuleLoaderResult makeModuleLoaderError(
+    ModuleLoaderStatus status,
+    const std::string& message) noexcept {
+    ModuleLoaderResult result;
+    result.status = status;
+    result.message = message;
+    result.module_index = ModuleImage::kInvalidIndex;
+    return result;
+}
+
+} /* namespace */
+
 /* ========================================================================= */
 /* Construction / destruction                                                */
 /* ========================================================================= */
@@ -182,7 +196,7 @@ ModuleLoaderResult VM::loadModuleFromFile(const std::string& file_path) {
     ModuleLoader* loader = getModuleLoader();
 
     if (!isInitialized()) {
-        return ModuleLoader::makeError(
+        return makeModuleLoaderError(
             ModuleLoaderStatus::NotInitialized,
             "VM is not initialized.");
     }
@@ -192,7 +206,7 @@ ModuleLoaderResult VM::loadModuleFromFile(const std::string& file_path) {
             VMErrorCode::InvalidState,
             VMErrorSeverity::Error,
             "Module loader is not available.");
-        return ModuleLoader::makeError(
+        return makeModuleLoaderError(
             ModuleLoaderStatus::InvalidState,
             "Module loader is not available.");
     }
@@ -214,7 +228,7 @@ ModuleLoaderResult VM::loadModuleFromBuffer(
     ModuleLoader* loader = getModuleLoader();
 
     if (!isInitialized()) {
-        return ModuleLoader::makeError(
+        return makeModuleLoaderError(
             ModuleLoaderStatus::NotInitialized,
             "VM is not initialized.");
     }
@@ -224,7 +238,7 @@ ModuleLoaderResult VM::loadModuleFromBuffer(
             VMErrorCode::InvalidState,
             VMErrorSeverity::Error,
             "Module loader is not available.");
-        return ModuleLoader::makeError(
+        return makeModuleLoaderError(
             ModuleLoaderStatus::InvalidState,
             "Module loader is not available.");
     }
